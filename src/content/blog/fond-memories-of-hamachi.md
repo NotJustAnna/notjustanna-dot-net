@@ -32,7 +32,7 @@ eTunnels' main contribution, aside from the name, was the UI concept: an IM clie
 
 ---
 
-## The Actually Interesting Part
+## Unremarkably Viral
 
 Pankratov launched it in 2004 by uploading a setup package to FileForum. The launch, in his words, was "utterly unremarkable." Then it went viral. Three million users in eighteen months, at which point LogMeIn acquired Applied Networking Inc. in 2006 and Hamachi became someone else's problem.
 
@@ -52,7 +52,7 @@ The reasoning being, presumably, that the MoD doesn't publicly route their /8, s
 
 ---
 
-## The Part That Got Me
+## ICE-cold Tricks
 
 The NAT-traversal mechanism (the actual secret sauce) was server-coordinated hole punching. The fact that it was server-coordinated is what got it to a 95% success rate when everyone else was getting much worse numbers.
 

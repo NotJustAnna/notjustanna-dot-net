@@ -80,7 +80,7 @@ The point is: Kubernetes, on ARM, for free. This feels unreasonable but here we 
 
 ---
 
-## The Part Where You Discover You Have a Long-Lived Server Problem
+## Digital Entropy
 
 You don't touch a cloud VM daily like your laptop or your desktop. You SSH into it when something breaks, or when you need to add a new service. If you're running Kubernetes, you SSH in even less. `kubectl` handles most of it and you rarely need to touch the node directly.
 
@@ -221,7 +221,7 @@ That's it. Oracle Linux is now a very fancy process supervisor. It doesn't know 
 
 ---
 
-## The Part That Makes It Worth It
+## VMs as Code
 
 **You can test it locally.**
 

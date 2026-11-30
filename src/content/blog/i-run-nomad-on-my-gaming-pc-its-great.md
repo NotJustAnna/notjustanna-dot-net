@@ -40,7 +40,7 @@ Nomad had a web UI I could reach from anywhere on my Tailscale network, live log
 
 ---
 
-## And then I migrated to Linux
+## A cluster of one
 
 Nomad came with me.
 
@@ -52,7 +52,7 @@ When I moved to Linux, I didn't just migrate Jellyfin and DDNS-Go. I added Sunsh
 
 ---
 
-## Is this wrong?
+## Off-label
 
 Technically, yes. Nomad is built for fleets. Running it on one node is like using Kubernetes to manage your dotfiles.
 
