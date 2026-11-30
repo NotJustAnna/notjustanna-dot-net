@@ -59,7 +59,7 @@ Although the five survivors are all on the right-hand side, their connectors are
 
 ---
 
-## The Part I Actually Miss
+## Exactly One Job
 
 I'm not saying this is bad. A Thunderbolt dock turning a laptop into a workstation with double the performance is, unavoidably, kind of cool. I grew up somewhere every one of those old cables cost triple what it should have because of import tax, so I am the last person who gets to be precious about "convenience."
 
