@@ -44,7 +44,7 @@ Looking back, I handed a JDK engineer a Discord bot reproduction and somehow got
 
 ---
 
-## What Was Actually Wrong
+## Reading the Patch, Six Years Late
 
 I'm writing this six years later, and only now do I actually understand what Jamil figured out. At the time, the fix landed and I moved on, vaguely relieved nobody had been mean to me on the internet. So this is me, finally, reading the patch.
 
@@ -70,7 +70,7 @@ I couldn't have seen that at 18. I didn't know enough about AEAD ciphers to know
 
 ---
 
-## The Ending
+## It's in the JDK Now
 
 I didn't have any AI tooling. I had a 36-frame stack trace and the patience to read it to the bottom. Past that, I had Jamil, who took what little I gave him and turned it into six tokens in a buffer sizing formula, and was kind to me about it.
 

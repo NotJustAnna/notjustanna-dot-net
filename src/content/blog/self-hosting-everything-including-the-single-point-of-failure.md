@@ -51,7 +51,7 @@ When it was finally stable, I left myself a note: *disassemble this before it ex
 
 ---
 
-## What I Learned
+## The Cluster Was the Patient
 
 **Self-referential systems need an escape hatch.**
 
@@ -79,7 +79,7 @@ What I kept: the lesson. If something is load-bearing for your bootstrap sequenc
 
 ---
 
-## The Honest Version
+## Worth Paying For
 
 I self-hosted Headscale. I learned what Tailscale actually provides, operationally, by having to do all of it myself. I made an informed decision to go back.
 

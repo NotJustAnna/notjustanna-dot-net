@@ -126,7 +126,7 @@ These are not as different as they sound.
 
 ---
 
-## Great idea. Where do we get drivers? Where do we get apps? 
+## Great idea. Where do we get drivers? Where do we get apps?
 
 This is where the LLVM thing pays off: the drivers and applications are just waiting to be recompiled.
 
@@ -164,7 +164,7 @@ The result: your COSMIC desktop, or KDE, or whatever you want, running on top of
 
 ---
 
-## The wall
+## Reinventing 1996
 
 And... I have to be honest now.
 
@@ -176,7 +176,7 @@ Meanwhile the Android black hole keeps pulling everything in. Amazon just shippe
 
 ---
 
-## Why I'm not defeated about this
+## Commit by commit
 
 While we were busy eulogizing Singularity and Fuchsia, something quietly happened to Linux.
 

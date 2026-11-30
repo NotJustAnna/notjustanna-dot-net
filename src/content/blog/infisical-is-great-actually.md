@@ -141,19 +141,19 @@ spec:
 
 Traefik just sees a Kubernetes secret. It has no idea Infisical exists. That's the whole point.
 
-## The Part That Actually Sold Me
+## No SDK, No Sidecar
 
 The ESO pattern means **application manifests don't change** when you change secret backends. Secrets are just Kubernetes secrets to everything downstream: no SDK, no sidecar, no secret-fetching logic in application code. Infisical lives entirely in the infra layer, which is where secrets management should live.
 
 The path-based organization (`/traefik`, `/monitoring`, and so on) felt immediately familiar. It's the same mental model as AWS Parameter Store. That's not a coincidence; it's just the right way to organize secrets. The `recursive: true` on the `ClusterSecretStore` means `ExternalSecret` resources can scope as narrowly or broadly as makes sense per workload.
 
-## Should You Use the Cloud or Self-Host?
+## Chicken, Meet Egg
 
 The managed free tier covers up to 5 projects with unlimited secrets. For a homelab or small production workload, there's genuinely no reason to self-host unless you want to.
 
 If you do want to self-host, the Helm chart is well-documented. Just be aware of the chicken-and-egg problem: if Infisical lives on the same cluster it's serving secrets to, it becomes a bootstrap dependency, and that gets messy fast. I wrote about this failure mode [in more detail here](/post/self-hosting-everything-including-the-single-point-of-failure/). Infisical Cloud sidesteps it entirely, which is why I'm using it.
 
-## Bottom Line
+## Clearly Correct
 
 I stopped looking for a better option. Infisical + ESO hit the threshold of "this is clearly correct": open source, free at the scale I need, Kubernetes-native without being invasive, and not locked to any cloud. The setup I showed above is the whole thing. If you're still managing secrets via committed files, manual `kubectl create secret` commands, or CI-only stores, this is the way out.
 

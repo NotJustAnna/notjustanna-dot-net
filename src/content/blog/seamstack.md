@@ -147,7 +147,7 @@ At some point I stopped asking myself whether this was still a prototype.
 
 ---
 
-## The Part Where I Realized I Built a Not-A-Framework
+## As Opinionated as Vite
 
 Frameworks have opinions. SeamStack's only opinions are about ports and process boundaries: who starts first, who owns the public URL in each phase, where the manifest lives. None of that is an opinion about your code. In a sense, it's as opinionated as Vite is. And no one in their right mind would call Vite opinionated.
 

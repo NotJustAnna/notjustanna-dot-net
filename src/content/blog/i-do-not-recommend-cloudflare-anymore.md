@@ -35,7 +35,7 @@ So the bug was somewhere I couldn't see, in state I didn't set, on the one layer
 
 ---
 
-## The part where every door closes
+## A button that does not exist
 
 You reset it. That's the move. Any piece of software that's gotten itself into a state nobody can explain. You blow it away and let it rebuild clean. A factory reset. The universal escape hatch.
 

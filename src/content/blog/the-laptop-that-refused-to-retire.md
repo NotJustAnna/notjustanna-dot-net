@@ -62,7 +62,7 @@ It just kept finding new contexts to be useful in.
 
 ---
 
-## The Screen
+## Half Its Resale Value
 
 The i5-1135G7 will not die of obsolescence. It'll still be running the same remote session when the hinges crack and the chassis gives up. It's not competing; it opted out of the competition entirely.
 
@@ -74,7 +74,7 @@ The IPS came without an ICC profile, so I calibrated it manually by channel. My 
 
 ---
 
-## It Lives Another Day 
+## It Lives Another Day
 
 The V14 is still running. Three hours of battery for everything that isn't video, about one for Parsec or Moonlight into the main PC. WiFi is next: swapping the Intel AC card for AX to round out the WiFi 6 setup at home. After that, it'll keep going until something physical gives out: battery, hinges, something that has nothing to do with processing power.
 

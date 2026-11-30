@@ -136,7 +136,7 @@ This is where the constraint does its best work. You were *supposed* to ship a s
 
 ---
 
-## The Part Where Autoscaling Tries to Bankrupt You
+## Autoscaled Bankruptcy
 
 Nobody warns you about this part of serverless until it's too late.
 
