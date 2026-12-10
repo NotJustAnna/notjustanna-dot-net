@@ -1,0 +1,101 @@
+---
+title: 'Every Claro router has a second job.'
+description: "I needed a captive portal to jailbreak a Kindle, and I didn't have to get off the couch to find one. At least five of my neighbours' routers were offering. They don't know that, and I can tell which one is whose."
+pubDate: 'Dec 10 2026'
+category: ramblings
+---
+
+import { Image } from 'astro:assets';
+import claroOptOut from '../../assets/blog/claro/desativar-net-claro-wifi.png';
+
+A surprising number of exploits start at a captive portal.
+
+Some set your DNS in a weird way, so the device gets thrown into a "captive portal" that is actually the software unlocking it. The rest just want what every captive portal quietly guarantees: a built-in browser, most likely running a very outdated version of WebKit, on a device that otherwise would never hand you one.
+
+The Kindle jailbreak is the second kind. It mostly wants the browser for its navigation bar.
+
+So I needed a captive portal. I didn't have one handy. My router already runs OpenWrt, and if it had come to that, I'd have readily set one up on it. But I was pretty sure that in the unholy year of 2026 there's a captive portal pretty much everywhere anyway.
+
+I unfondly remember 2015 to 2017, when every store had free WiFi. As long as you logged in with Facebook and checked in on that store's page. Meta [only officially pulled the plug](https://support.omadanetworks.com/br/document/13134/) on Facebook Wi-Fi in June 2023, but I don't remember seeing one since the pandemic started.
+
+I was right. The Kindle's WiFi list had one waiting for me, named #CLARO-WIFI, and I used it.
+
+Then I sat down to write about the Kindle, and had to look deeper.
+
+---
+
+## Sat on My Couch
+
+I opened [WiFiMan](https://wifiman.com/) on my phone, without getting up from the same couch I'd jailbroken the Kindle on.
+
+At least five different routers advertising #CLARO-WIFI, from my poor A35's point of view.
+
+The closest one at -51dBm. WiFiMan estimates it at 8 to 13 feet away, which is the app's way of saying two and a half to four metres.
+
+For context, my *own* router, from the same couch, sits at -42dBm on 5GHz and -35dBm on 2.4GHz.
+
+Then I checked [Claro's own website](https://www.claro.com.br/internet/wifi-fora-de-casa), which has a map. It says 59 of these are next to me.
+
+---
+
+## The Biggest WiFi Network in the Country
+
+Claro is one of Brazil's big ISPs, and in my building, its customers are the majority. Every Claro customer's router takes its built-in guest network functionality and overrides it to run #CLARO-WIFI, a second, public network, broadcast from the customer's apartment, on the customer's electricity, out of the customer's router.
+
+In exchange, every Claro customer gets free WiFi off any Claro router ever plugged in. Anywhere.
+
+That's the deal. It's on by default.
+
+I was a NET/Claro customer once, broadband and mobile both. I left before any of this existed, thankfully, and not over privacy. Claro has been the [slowest](https://teletime.com.br/14/07/2021/claro-ainda-nao-fala-em-migrar-base-de-internet-de-cabo-para-fibra/) of the big ISPs to roll out FTTH. GVT (since bought by Vivo) had FTTH [readily available](https://teletime.com.br/04/09/2013/gvt-pretende-chegar-a-100-mil-clientes-em-sao-paulo-ate-2014/) as early as 2013, and an honestly great ADSL wherever it didn't. Claro still puts people on coax, with losses bigger than the upcoming AI bubble burst.
+
+And bridging the modem, the thing you'd normally do to make an ISP's box shut up and be a modem, still leaves #CLARO-WIFI on.
+
+---
+
+## An Eye for an Eye
+
+Turning it off happens on Claro's website, on a page that looks like this (screenshot from 2022, back when the SSID still had NET in it):
+
+<Image src={claroOptOut} alt="Claro's 'Gerenciar rede #NET-CLARO-WIFI' page: a CPF/CNPJ field, network status 'ATIVADA', and the option to disable #NET-CLARO-WIFI on your router" style={{ marginLeft: 'auto', marginRight: 'auto' }} />
+
+> Screenshot by [Tecnoblog](https://tecnoblog.net/responde/como-desativar-a-rede-net-claro-wifi-do-meu-modem/).
+
+It asks for your CPF, Brazil's taxpayer number, and then it tells you what the network is:
+
+> An additional network developed with the most modern security and privacy technologies, following international standards, creating a separate network that doesn't interfere with the quality and speed of your contracted WiFi, nor with the modem's performance.
+
+Claro can say whatever the hell she wants. It's all coming out of the same combo modem-router, on the same hardware, so the only way that "separate network" gets separated is a VLAN. Most modern security and privacy technologies, following international standards: a VLAN.
+
+And then it tells you what turning it off costs:
+
+> Remember that by confirming this option, you will lose access to every point of the public WiFi network spread across the country, and future coverage locations.
+
+Your router stops serving strangers, and Claro's routers stop serving you. An eye for an eye.
+
+Credit where it's due: a VLAN *is* a separate network. Nobody on #CLARO-WIFI is on your LAN. I'm not worried about my neighbours' printers.
+
+I'm worried about the box. Every one of those combo modem-routers is exposing itself to anyone in range through a public WiFi network. Everyone's one exploit away from the biggest botnet in the country.
+
+Thank god HTTPS exists. That is, as long as the [eMudhra CA](https://blog.google/security/protecting-chrome-and-android-users-from-compromised-emudhra-intermediate-ca-certificates/) is off and [post-quantum crypto](https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html) is on, at least.
+
+---
+
+## Which Neighbour Is Which
+
+The modern security and privacy technologies have one small problem, and it's physics.
+
+#CLARO-WIFI comes out of the same box as the neighbour's actual network. Same antennas, same wall, same distance from my couch. Same signal strength.
+
+So from my phone, I could pair every single #CLARO-WIFI around me with the real SSID it lives next to.
+
+The public network is anonymous. The one sitting right next to it isn't.
+
+And I wouldn't even need the SSID. If I wanted to, I could walk the hallway with my phone open, find out which neighbour it is, and make an educated guess about where in their condo the router sits, because every condo has the same wall shape and outlets.
+
+---
+
+One of my neighbours' routers helped jailbreak a Kindle. I could find out which one without leaving the building.
+
+They'll never know. That's sort of the point of the feature.
+
+I'm not touching Claro again with a ten-foot pole if I can help it. Per WiFiMan, that's roughly where the nearest one is.
