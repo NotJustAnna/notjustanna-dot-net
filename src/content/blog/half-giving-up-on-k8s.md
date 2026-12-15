@@ -7,7 +7,7 @@ heroImage: '../../assets/blog/pods.jpg'
 heroCrop: center-left
 ---
 
-> This is the end of the road that started with ["Containers, The Wrong Way, For Always-Free Fun and Profit"](https://notjustanna.net/post/containers-the-wrong-way-for-always-free-fun-and-profit/). And also technically a follow-up to ["Container Images Are Operating Systems"](https://notjustanna.net/post/container-images-are-operating-systems/).
+> This is technically a follow-up to ["Container Images Are Operating Systems"](https://notjustanna.net/post/container-images-are-operating-systems/).
 
 I just needed to deploy something I'd been toying with that week, and the thought of putting it on my single-node K3s cluster made me go *Ugh.*
 
@@ -49,7 +49,9 @@ So every deploy is bureaucracy with `kubectl` on the other side of the desk. Pun
 
 Then there's the support staff. For the six apps worth of stuff I want running, the cluster was running *twenty-nine* pods. The difference is what it takes to keep six apps in the style Kubernetes is accustomed to: ArgoCD to deploy them, External Secrets Operator to hand them passwords, CloudNativePG running three Postgres "clusters" of one instance each, metrics-server, and two ingress controllers, because I'd started trialing Caddy in July and never finished the thought.
 
-Every one of those was a good decision. I'd defend each of them individually, and in [March](https://notjustanna.net/post/containers-the-wrong-way-lessons-learnt/) I did. Homelabs are meant to learn, and I needed to learn Kubernetes, and you do not learn Kubernetes by reading about operators. You learn it by having an operator fail on you at an inconvenient hour.
+Every one of those was a good decision. I'd defend each of them individually. Back in March, I'd just retired Ansible (`119 files changed, +612 -4210`) and stuffed K3s into a privileged container. TL;DR Blank VM to ArgoCD deploying my apps, in two minutes and thirty seconds. I was insufferable about it.
+
+Homelabs are meant to learn, and I needed to learn Kubernetes, and you do not learn Kubernetes by reading about operators. You learn it by having an operator fail on you at an inconvenient hour.
 
 ---
 

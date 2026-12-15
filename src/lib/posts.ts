@@ -36,11 +36,11 @@ export async function getFeaturedPosts(limit?: number) {
   return limit === undefined ? featured : featured.slice(0, limit);
 }
 
-/** Every non-archived post, newest first, optionally narrowed to a single category. */
+/** Every non-retracted post, newest first, optionally narrowed to a single category. */
 export async function getSortedPosts(category?: Category) {
   const posts = await getCollection('posts');
   return posts
-    .filter((post) => !post.data.archived)
+    .filter((post) => !post.data.retracted)
     .filter((post) => !category || post.data.category === category)
     .sort(
       (a, b) =>

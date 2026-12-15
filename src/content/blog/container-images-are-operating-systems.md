@@ -8,8 +8,6 @@ heroImage: '../../assets/blog/container-images-are-operating-systems.jpg'
 heroCrop: left
 ---
 
-> This is, loosely, a do-over of ["Containers, The Wrong Way, For Always-Free Fun and Profit"](https://notjustanna.net/post/containers-the-wrong-way-for-always-free-fun-and-profit/) and its [lessons-learnt sequel](https://notjustanna.net/post/containers-the-wrong-way-lessons-learnt/). Those posts showed you the thing. This one tells you why the thing was never wrong.
-
 Open any Dockerfile a junior dev wrote at work. Read the first line out loud.
 
 `FROM ubuntu:26.04`
@@ -56,7 +54,7 @@ You can also open your "Linux From Scratch" book and commit to the bit. `FROM sc
 
 ## Okay. Here's The Implications.
 
-My Oracle VM had its own aisle of floors on offer: Oracle Linux's opinions, Ubuntu Minimal's opinions. I opinionated that Ubuntu Minimal could play the role of a Proxmox, that a ["Steward OS"](https://notjustanna.net/post/containers-the-wrong-way-for-always-free-fun-and-profit/) based off Alpine would run the show, and that K3s and Tailscale would deploy atop *that*. The only real consequence is that instead of running VMs on VMs, everything got flattened into a slightly complicated sibling relationship.
+My Oracle VM had its own aisle of floors on offer: Oracle Linux's opinions, Ubuntu Minimal's opinions. I opinionated that Ubuntu Minimal could play the role of a Proxmox, that a "Steward OS" based off Alpine would run the show, and that K3s and Tailscale would deploy atop *that*. The only real consequence is that instead of running VMs on VMs, everything got flattened into a slightly complicated sibling relationship.
 
 This arrangement got me a certain amount of raised eyebrows. Kubernetes! In Docker! On a free VM! That's a toy topology; real clusters run on real machines.
 
