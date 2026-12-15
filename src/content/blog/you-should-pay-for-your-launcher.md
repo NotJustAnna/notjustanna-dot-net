@@ -48,7 +48,7 @@ That license outlived the Motorola. It came with me to my current Samsung, where
 
 ## Then Nova Got Acquired
 
-I found out from Reddit, the way you find out about all quiet deaths. The app still worked. The dev team had been acquired, by Branch, an analytics company, which then reportedly sold it to Instabridge, a Swedish telecoms company. Version 8 sat in beta for over a year while the original developer was forced to stop updates.
+I found out from Reddit. The app still worked. The dev team had been acquired, by Branch, an analytics company, which then reportedly sold it to Instabridge, a Swedish telecoms company. Version 8 sat in beta for over a year while the original developer was forced to stop updates.
 
 This is worse than a launcher dying. A launcher dying is sad. A launcher being acquired and quietly hollowed out is the *exact thing* I had paid R$ 6 to avoid, retroactively.
 

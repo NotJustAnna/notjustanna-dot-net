@@ -64,7 +64,7 @@ And then, to make it *useful*, you *supply-chain* it, one escalation at a time:
 
 It's *entropymaxxing*, and it's the second coming of Moore's Law: not "the machines double every two years," but "the compression ratio doubles every however-many teraflop-months," and it's held up long enough that the industry now prices it in like it's physics. Every step is the same step: fewer bits, same information.
 
-And it shows. The reason a tiny model like Gemma 4 feels almost *gem-like* --- this weirdly dense, precise thing operating under a parameter budget that shouldn't work --- is not that Google found magic. It's that they made every bit of that FP16 count. It's not good because it's magic. It's good because it's curated information, compressed until nothing in there is wasted.
+And it shows. The reason a tiny model like Gemma 4 feels almost *gem-like* --- this weirdly dense, precise thing operating under a parameter budget that shouldn't work --- is that Google made every bit of that FP16 count. No magic. Just curated information, compressed until nothing in there is wasted.
 
 ---
 

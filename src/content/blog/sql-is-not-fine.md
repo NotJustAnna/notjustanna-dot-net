@@ -1,6 +1,6 @@
 ---
 title: 'SQL Is Fine. The Problem Is That We Kept It.'
-description: 'SQL survived every replacement attempt not because it won, but because its challengers attacked the wrong layer.'
+description: 'SQL never won. Its challengers just kept attacking the wrong layer.'
 pubDate: 'May 28 2026'
 highlight: true
 category: dev
@@ -56,7 +56,7 @@ RethinkDB's ReQL was the closest anyone has come. The query language wasn't a la
 
 `r.table("users").filter({name: "John"})` is an object. Not a string. It's ReQL's AST representing the query. It composes safely. It has no injection surface. It can be introspected without parsing. It's a query builder that isn't pretending to be a compiler; it's just building a tree.
 
-RethinkDB lost anyway, not because ReQL was wrong, but because it came bundled with "also abandon your relational model and your existing schema." The market read "no SQL" and heard "start over." Which was the wrong ask.
+RethinkDB lost anyway. ReQL came bundled with "also abandon your relational model and your existing schema." The market read "no SQL" and heard "start over." Which was the wrong ask.
 
 ReQL was the right idea attached to the wrong migration.
 
