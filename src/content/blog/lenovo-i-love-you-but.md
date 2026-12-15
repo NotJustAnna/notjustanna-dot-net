@@ -35,7 +35,7 @@ Fuck. Back to the original charger, now mended with electrical tape, and now on 
 
 That's the moment the V14's retirement into a server quietly got onto the roadmap.
 
-Fine. Some laptops are picky eaters. The V14 would eat its mother's cooking and nothing else, and I respected that, the way you respect a toddler who will only eat plain white rice. I filed it under personality and moved on.
+Fine. Some laptops are picky eaters. The V14 would eat its mother's cooking and nothing else, and I respected that. I filed it under personality and moved on.
 
 ---
 

@@ -36,7 +36,7 @@ Then it reproduced the bug to be sure, and correctly migrated the whole stack to
 
 ## Remember How It Was Oracle's Problem?
 
-I once [declared Oracle giving away free ARM hardware to be, frankly, *their* problem](/post/containers-the-wrong-way-for-always-free-fun-and-profit/). Then they made it a bit more mine: they halved the Always Free tier overnight, a day's notice, via a quiet documentation edit. I wrote [a smug follow-up](/post/it-was-in-fact-oracles-problem/) about how it couldn't touch me, because my server is *cattle*: nothing important on the boot volume, one number in Terraform, done.
+I once declared Oracle giving away free ARM hardware to be, frankly, *their* problem. Then they made it a bit more mine: they halved the Always Free tier overnight, a day's notice, via a quiet documentation edit. I wrote [a smug follow-up](/post/it-was-in-fact-oracles-problem/) about how it couldn't touch me, because my server is *cattle*: nothing important on the boot volume, one number in Terraform, done.
 
 That post was true. It also left something out.
 
@@ -48,7 +48,7 @@ It found the one seam in the architecture I'd written an entire blog post standi
 
 ## Vibe-Auditing AUR Packages
 
-I wanted to install something that ships, officially, only as a `.deb`. I'm on Cachy, which is Arch btw. There was an AUR package for it, suspiciously new, and the AUR had been hit fairly badly by a malware campaign not long before, so I was wary in the way you should be about a stranger's build script running as you. So I asked it to audit the thing before I let it anywhere near my system.
+I wanted to install something that ships, officially, only as a `.deb`. I'm on Cachy, which is Arch btw. There was an AUR package for it, suspiciously new, and the AUR had been hit fairly badly by a malware campaign not long before, and an AUR package is a stranger's build script running as you. So I asked it to audit the thing before I let it anywhere near my system.
 
 It pulled the `PKGBUILD` and read it the way you're supposed to and never do. Confirmed the package just repackages the vendor's own officially-signed `.deb`, with pinned checksums, unpacking only the payload: no `curl | bash`, no post-install script phoning home. It clocked the one setuid-root binary and correctly flagged it as the standard Electron sandbox rather than anything sinister. Verdict: about as trustworthy as installing the vendor's `.deb` in the first place, which was the actual question I was asking. I installed it.
 
@@ -68,7 +68,7 @@ At one point it kept hammering the *live* router with test after test while I wa
 
 None of this is magic, and the *why* is a little uncomfortable. It's good at this because, for better or worse, it was trained on most of the open-source software it's being asked to fix. Possibly all of it. And not just the code: the places people told how to fix it, too. Every Stack Overflow answer, every Reddit thread, every GitHub issue where someone hit exactly this wall and someone else, eventually, replied with the incantation.
 
-Look at my stack. Jellyfin. The \*arr stack. A CachyOS desktop. An OpenWrt router. All open source, a polite way of saying all training data. It has read the Jellyfin FFMPEG transcode path *and* a decade of people complaining about it. It knows the shape of a `uci` config the way I know the shape of my kitchen.
+Look at my stack. Jellyfin. The \*arr stack. A CachyOS desktop. An OpenWrt router. All open source, a polite way of saying all training data. It has read the Jellyfin FFMPEG transcode path *and* a decade of people complaining about it. It has read more `uci` configs than I ever will.
 
 And when it *hasn't* got something memorised (an obscure plugin corner, a version newer than its cutoff), it does what I'd do, faster and without sighing: `git clone`, `grep`, read, reason its way out.
 

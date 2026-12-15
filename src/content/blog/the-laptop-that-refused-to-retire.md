@@ -66,7 +66,7 @@ It just kept finding new contexts to be useful in.
 
 The i5-1135G7 will not die of obsolescence. It'll still be running the same remote session when the hinges crack and the chassis gives up. It's not competing; it opted out of the competition entirely.
 
-The 768p TN panel was the one thing I actually resented. Not because the machine needed more pixels to do its job (streaming Jellyfin at 1080p to a 768p display is its own particular experience) but because if the laptop is a window, the window should at least be good.
+The 768p TN panel was the one thing I actually resented. It did the job (streaming Jellyfin at 1080p to a 768p display is its own particular experience), but if the laptop is a window, the window should at least be good.
 
 So I replaced it with a 1080p IPS panel, a birthday gift to myself, R$1000, roughly half the notebook's resale value. For what's essentially a thin client, the display *is* the product. The compute happens on the desktop. What I'm actually buying every time I open the lid is the panel. That's not an irrational upgrade. It's just an upgrade to the part that matters.
 
@@ -80,7 +80,7 @@ The V14 is still running. Three hours of battery for everything that isn't video
 
 The i5-1135G7 will outlive the chassis. I'm almost certain of it.
 
-I hate consumerism. I hate planned obsolescence. And I especially hate the Dell Inspiron 7559, which started falling apart the moment the warranty expired as if it had been waiting for permission. The V14 is the opposite of that, not because it's exceptional hardware, but because it keeps finding new jobs instead of reasons to be replaced. When this one runs out of jobs, I'll find it a new home. Hardware doesn't retire. It changes hands.
+I hate consumerism. I hate planned obsolescence. And I especially hate the Dell Inspiron 7559, which started falling apart the moment the warranty expired as if it had been waiting for permission. The V14 is the opposite of that. It isn't exceptional hardware. It just keeps finding new jobs. When this one runs out of jobs, I'll find it a new home. Hardware doesn't retire. It changes hands.
 
 Some machines get retired. Some get repurposed until the chassis gives up. This one knows which category it's in.
 

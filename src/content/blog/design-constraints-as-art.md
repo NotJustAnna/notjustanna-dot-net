@@ -10,9 +10,9 @@ There's a school of thought in creative fields --- architecture, music, graphic 
 
 Software doesn't get talked about this way. Instead we talk about "optimization" and "cost reduction" like they're chores: things you do after the real design is done, or when someone notices the AWS bill needs its own line item in the board deck. We treat the budget as an obstacle to the architecture, something to apologize for, not something to design *with*.
 
-But the most elegant systems I've built weren't the ones where I had unlimited resources. They were the ones where the budget was effectively zero and the product still had to work. Start from that constraint (not as a failure mode but as a design input) and something different happens. You stop designing systems and start designing *within* systems.
+But the most elegant systems I've built are the ones where the budget was effectively zero and the product still had to work. Start from that constraint and something different happens. You stop designing systems and start designing *within* systems.
 
-This is a post about AWS's free tier. More specifically: how three years of building the cheapest possible production backends taught me that the constraints aren't obstacles to good architecture. They *are* the architecture.
+This is a post about AWS's free tier. More specifically: how three years of building the cheapest possible production backends taught me that the constraints *are* the architecture.
 
 
 ---
@@ -37,7 +37,7 @@ Read that Cognito number again. Fifty thousand monthly active users on the auth 
 
 The combined effect of these isn't "you can run a toy project." It's "you can run a real SaaS product with real users and your infrastructure bill is, plausibly, zero." Not low. Zero.
 
-I spent three years at a company that specialized in exactly this. Lambda backends, DynamoDB data stores, the whole serverless stack. We weren't doing it for fun. We were doing it because the economics are absurd and our clients liked absurd economics. And somewhere along the way, the constraints stopped being constraints and started being a design language.
+I spent three years at a company that specialized in exactly this. Lambda backends, DynamoDB data stores, the whole serverless stack. We did it because the economics are absurd and our clients liked absurd economics. And somewhere along the way, the constraints stopped being constraints and started being a design language.
 
 ---
 
@@ -65,9 +65,9 @@ Here's the stack: Cognito for auth. Lambda for the API. API Gateway to route HTT
 
 Seven services. All of them have always-free tiers. All of them talk to each other natively without you writing glue code. And the total monthly cost for a product with, say, a few hundred active users?
 
-Somewhere between "rounding error" and "the price of a coffee." If you charge a dollar a month per user, you're keeping most of those hundred dollars. That's not a side project math trick. That's a margin most SaaS companies spend years of infrastructure work trying to approach.
+Somewhere between "rounding error" and "the price of a coffee." If you charge a dollar a month per user, you're keeping most of those hundred dollars. That's a margin most SaaS companies spend years of infrastructure work trying to approach.
 
-This is not a contrived example. This is basically every B2B SaaS with a different coat of paint, and if you can build *this* cheaply, you can build most things cheaply.
+This is basically every B2B SaaS with a different coat of paint, and if you can build *this* cheaply, you can build most things cheaply.
 
 ---
 
@@ -87,7 +87,7 @@ One Lambda. Route internally. Use `lambda-api`, a framework built specifically f
 
 Your single Lambda receives everything, routes it, and responds. Cold start happens once, warming benefits everything.
 
-This is the constraint producing the design. You're not choosing a monolith because monoliths are philosophically superior. You're choosing it because the cold start penalty makes the alternative feel terrible to use. The constraint said "you get one warm execution environment" and the design fell out of it.
+This is the constraint producing the design. Nobody had to convince you that monoliths are philosophically superior. The cold start penalty just makes the alternative feel terrible to use. The constraint said "you get one warm execution environment" and the design fell out of it.
 
 ---
 
@@ -116,7 +116,7 @@ The raw key structure is what DynamoDB actually stores. What you write in code l
 
 Everything for one user lives under one partition key. Getting all of a user's notes is a single query. Getting a specific note is a point read. Getting all notes in a folder requires a secondary index or a filter. And this is where the design constraint forces you to think about access patterns *before* you write a single line of code. In Postgres, you'd add a `WHERE folder_id = ?` and not think about it. In DynamoDB, that query either needs to be modeled into the table structure or it costs you an index. Which means you design around how you read, not how you write. Which (and this is the art part) often produces a better data model than the relational one, because you're forced to think about actual user experience instead of abstract data relationships.
 
-The 25 GB free tier sounds small until you do the math. A markdown document is text. Text is small. At 3 KB average per note (title, content, metadata, organizational data), 25 GB holds roughly 8 million notes. That's not a toy constraint. That's a constraint most products will never actually reach.
+The 25 GB free tier sounds small until you do the math. A markdown document is text. Text is small. At 3 KB average per note (title, content, metadata, organizational data), 25 GB holds roughly 8 million notes. Most products will never get there.
 
 The real constraint is throughput, not storage. 25 read capacity units and 25 write capacity units is roughly 25 strongly-consistent reads per second for items up to 4 KB, and 25 writes per second for items up to 1 KB. For Insight Notes with a few hundred users, that's fine. For thousands of concurrent users all editing simultaneously, you'll need on-demand capacity, which still has a free allocation but works differently.
 
@@ -130,7 +130,7 @@ S3 + CloudFront for static hosting is standard. What's less obvious is that the 
 
 5 GB of S3 storage is plenty for a frontend. But 20,000 GET requests per month means every asset your page loads counts against a real number. And while CloudFront's 10 million requests and 1 TB transfer are generous, the S3 origin requests behind it aren't free once you exceed the allocation.
 
-So your React bundle size isn't just a Lighthouse score. It's a line item. Fewer assets, smaller bundles, aggressive caching headers. These aren't best practices you should get around to someday. They're the difference between a zero-dollar bill and a not-zero-dollar bill.
+So your React bundle size is a line item. Fewer assets, smaller bundles, aggressive caching headers: that's the difference between a zero-dollar bill and a not-zero-dollar bill.
 
 This is where the constraint does its best work. You were *supposed* to ship a smaller frontend. You were *supposed* to set proper cache headers. You were *supposed* to lazy-load that charting library nobody uses on the landing page. The free tier just gave you a reason that shows up on an invoice instead of a performance audit.
 
@@ -150,7 +150,7 @@ The traditional server would have crashed. Your bill would have been zero becaus
 
 You need rate limiting. You need it at the API Gateway level (throttling is built in, configure it). You need it at the application level (per-user, per-endpoint, per-operation). You need CloudFront caching in front of everything that can be cached, not for performance but for cost containment. You need billing alerts. AWS lets you set them, and you should set them at thresholds that make you uncomfortable, like $1 and $5 and $10, because the jump from $0 to $50 happens fast when the constraint you relied on was "nobody's using this yet."
 
-Caching, rate limiting, and billing alerts aren't operational maturity for a zero-dollar product. They're structural requirements. The system doesn't crash anymore. Which means the system doesn't stop you from spending money anymore. That's your job now.
+For a zero-dollar product, caching, rate limiting, and billing alerts are structural requirements. The system doesn't crash anymore. Which means the system doesn't stop you from spending money anymore. That's your job now.
 
 ---
 
@@ -174,7 +174,7 @@ The constraint is: you're building on AWS's terms. The art is knowing that, choo
 
 ## $200 and a Plan
 
-AWS gives you $200 in credits when you sign up. Combined with the always-free tier, that's not a toy budget. That's "launch a product, get your first paying customers, and let the revenue catch up to the infrastructure" budget.
+AWS gives you $200 in credits when you sign up. Combined with the always-free tier, that's a "launch a product, get your first paying customers, and let the revenue catch up to the infrastructure" budget.
 
 The credits cover the things the free tier doesn't: the occasional Lambda burst that exceeds 1M invocations, the DynamoDB spike during a product launch, the SES costs once you're sending more than 3,000 emails/month. Think of the credits as the buffer between "this is free" and "this costs money but the money is mine now."
 
