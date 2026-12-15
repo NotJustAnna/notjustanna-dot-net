@@ -49,7 +49,7 @@ There is a working hardware video encoder in that closet, and its current job is
 
 ## Nomad Is Dead. Long Live The Unit File.
 
-In March I wrote [a (now-archived) post](/post/i-run-nomad-on-my-gaming-pc-its-great/) about running HashiCorp Nomad on this exact machine. Cluster of one. Job specs instead of unit files. A web UI I could hit from anywhere on the tailnet to restart Jellyfin from my phone.
+In March I wrote a (now-retracted) post about running HashiCorp Nomad on this exact machine. Cluster of one. Job specs instead of unit files. A web UI I could hit from anywhere on the tailnet to restart Jellyfin from my phone.
 
 That post was true. It has also expired.
 

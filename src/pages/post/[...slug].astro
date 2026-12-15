@@ -1,7 +1,8 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { type CollectionEntry, getCollection, getEntries, render } from 'astro:content';
 import BaseLayout from '../../layouts/base-layout.astro';
 import { PostArticle } from '../../components/blog/post-article';
+import { RetractedPost } from '../../components/blog/retracted-post';
 import '../../styles/blog-post.css';
 
 export async function getStaticPaths() {
@@ -16,11 +17,19 @@ type Props = CollectionEntry<'posts'>;
 const post = Astro.props;
 const { Content } = await render(post);
 const sections = { dev: '/development', tech: '/tech', ramblings: '/ramblings' } as const;
-const { title, description, pubDate, updatedDate, heroImage, category } = post.data;
+const { title, description, pubDate, updatedDate, heroImage, category, retracted } = post.data;
+const replacements = (retracted ? await getEntries(post.data.replacedBy) : []).map(({ id, data }) => ({
+	href: `/post/${id}/`,
+	title: data.title,
+}));
 ---
 
-<BaseLayout title={title} description={description ?? ''} image={heroImage} section={category && sections[category]} flush>
-	<PostArticle title={title} pubDate={pubDate} updatedDate={updatedDate} category={category} heroImage={heroImage}>
-		<Content />
-	</PostArticle>
+<BaseLayout title={title} description={description ?? ''} image={heroImage} section={category && sections[category]} noindex={retracted} flush>
+	{retracted ? (
+		<RetractedPost title={title} replacements={replacements} />
+	) : (
+		<PostArticle title={title} pubDate={pubDate} updatedDate={updatedDate} category={category} heroImage={heroImage}>
+			<Content />
+		</PostArticle>
+	)}
 </BaseLayout>

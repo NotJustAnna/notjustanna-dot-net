@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -17,7 +17,10 @@ const posts = defineCollection({
 			// Horizontal anchor when the hero is cropped to a square in post lists.
 			heroCrop: z.enum(['left', 'center-left', 'center', 'center-right', 'right']).default('center'),
 			category: z.enum(['dev', 'tech', 'ramblings']).optional(),
-			archived: z.boolean().default(false),
+			// Withdrawn: the page shows only a notice, and the post is left out of every list and the feed.
+			retracted: z.boolean().default(false),
+			// Posts a retracted post's notice should point to instead.
+			replacedBy: z.array(reference('posts')).default([]),
 			highlight: z.boolean().default(false),
 		}),
 });

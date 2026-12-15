@@ -14,9 +14,11 @@ interface Props {
   section?: string;
   /** Drop the gaps above and below the content where it runs edge to edge (posts on mobile). */
   flush?: boolean;
+  /** Ask search engines to drop the page. */
+  noindex?: boolean;
 }
 
-const { title, description, image, section, flush = false } = Astro.props;
+const { title, description, image, section, flush = false, noindex = false } = Astro.props;
 const socialImage = image ?? FallbackImage;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -41,6 +43,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       href={new URL('rss.xml', Astro.site)}
     />
     <meta name="generator" content={Astro.generator} />
+
+    {noindex && <meta name="robots" content="noindex" />}
 
     <!-- Canonical URL -->
     <link rel="canonical" href={canonicalURL} />
