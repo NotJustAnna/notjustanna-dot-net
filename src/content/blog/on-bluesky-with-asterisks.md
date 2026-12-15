@@ -66,7 +66,9 @@ So the exit is either a downgrade you pay for, or a gift you don't control.
 
 ### Your Own
 
-[GalaxyGate's cheapest Lightning VPS](https://galaxygate.net/hosting/vps/) is $3 a month for 15GB of NVMe, unmetered bandwidth, weekly backups, and an actual computer attached. Cheaper *and* bigger than $4 for 5GB. Of course it is.
+Oracle will give you an ARM VM with 2 cores and 12GB of RAM for $0 a month, with an actual computer's worth of disk attached. You're reading this off one. Yes, that's also "free", and yes, [I know exactly who holds that pen](https://notjustanna.net/post/it-was-in-fact-oracles-problem/).
+
+If you'd rather be a customer, [GalaxyGate's cheapest Lightning VPS](https://galaxygate.net/hosting/vps/) is $3 a month for 15GB of NVMe. Still cheaper *and* bigger than $4 for 5GB. Of course it is.
 
 It's a container and a domain and an afternoon, right up until it goes down. [The spec](https://atproto.com/specs/account) asks the network to leave your account alone for a while, so you don't vanish. But you can't *write* anything new, and anything that has to come straight from your PDS is unreachable until you're back.
 
@@ -78,11 +80,7 @@ Which is a delightful property if you also log into things with it. The day your
 
 The relay thing, **(\*\*)**, only matters if the apps you care about depend on *Bluesky's* relay. And they don't have to! There are multiple relays now. Multiple jetstreams. You can run your own, or point at someone else's, and the official one becomes *a* relay instead of *the* relay.
 
-Take [Tangled](https://tangled.org/), a git forge built on ATProto. In June, I wrote here that it sat on Bluesky's relay and jetstream, and didn't need to. Now its services read from an index Tangled runs itself.
-
-Its CI runner [still defaults to Bluesky's jetstream](https://tangled.org/docs/reference/spindle-config/). (\*\*\*)
-
-It's one environment variable. Anyone who runs their own can change it. And **(\*\*\*)** is that almost nobody changes a default.
+Take [Tangled](https://tangled.org/), a git forge built on ATProto. In June, it sat on Bluesky's relay and jetstream. Now its services read from an index Tangled runs itself. The CI runner [still defaults to Bluesky's](https://tangled.org/docs/reference/spindle-config/), but that's one environment variable away from not being true.
 
 ---
 
@@ -90,7 +88,7 @@ It's one environment variable. Anyone who runs their own can change it. And **(\
 
 The standard reassurance is "if Bluesky does wrong, the community will route around them."
 
-Will it, though? I want to believe it. But the entire history of the internet is a series of "someone made everyone else's life materially worse, and then nothing happened." The exits can all be there, documented, three dollars a month, and everyone can still be standing in the lobby when it matters.
+Will it, though? I want to believe it. But the entire history of the internet is a series of "someone made everyone else's life materially worse, and then nothing happened." The exits can all be there, documented, three dollars a month or less, and everyone can still be standing in the lobby when it matters.
 
 The protocol did its job. It made leaving possible. Making people leave was never in the spec.
 
