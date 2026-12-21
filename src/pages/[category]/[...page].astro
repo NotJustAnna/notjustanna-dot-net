@@ -6,6 +6,7 @@ import { PostList } from '../../components/blog/post-list';
 import BaseLayout from '../../layouts/base-layout.astro';
 import { SITE_TITLE } from '../../consts';
 import { CATEGORIES, getSortedPosts, POSTS_PER_PAGE } from '../../lib/posts';
+import { CATEGORY_HUE } from '../../lib/hues';
 
 export const getStaticPaths: GetStaticPaths = async ({ paginate }) => {
   const routes = await Promise.all(
@@ -34,7 +35,10 @@ const title =
 
 <BaseLayout title={title} description={meta.description}>
   <section>
-    <h1 class="sr-only">{meta.heading}</h1>
+    <header data-hue={CATEGORY_HUE[meta.category]} class="mb-6 ps-4 seam-left">
+      <h1 class="m-0 text-[clamp(2.5rem,6vw,4rem)] font-light leading-none tracking-[-0.03em]">{meta.heading}</h1>
+      <p class="m-0 mt-2 text-muted">{meta.description}</p>
+    </header>
     <PostList posts={page.data} featureFirst={page.currentPage === 1} />
     <Pagination
       currentPage={page.currentPage}

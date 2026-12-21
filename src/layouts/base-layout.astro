@@ -69,17 +69,18 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta property="twitter:image" content={new URL(socialImage.src, Astro.url)} />
 
     <script is:inline>
-      document.documentElement.classList.toggle(
-        'dark',
+      // The design system switches on data-mode; the saved choice keeps v0's "theme" key.
+      document.documentElement.dataset.mode =
         localStorage.theme === 'dark' ||
-          (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)
-      );
+        (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          ? 'dark'
+          : 'light';
     </script>
     <script defer src="https://umami.notjustanna.net/script.js" data-website-id="47e613ef-8ceb-404e-82b2-ccadf2561057"></script>
   </head>
   <body>
     <slot name="header"><BlogHeader client:load pathname={Astro.url.pathname} section={section} /></slot>
-    <main class:list={["grow w-full max-[57.75rem]:px-4 max-w-4xl min-[57.75rem]:mx-auto pt-10 md:pt-14", flush && "max-[57.75rem]:pt-0"]}>
+    <main class:list={["grow w-full max-w-[68rem] mx-auto px-4 sm:px-page pt-4 md:pt-6", flush && "max-[57.75rem]:pt-0"]}>
       <slot />
     </main>
     <Footer flush={flush} />

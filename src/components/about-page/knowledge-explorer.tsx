@@ -19,7 +19,6 @@ const ENHANCE: Record<string, string> = {
   "bigger-1": "p-[3px]",
 };
 
-const pathLabel = (label: string) => `/${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/`;
 const normalise = (s: string) => s.toLowerCase().replace(/[^a-z0-9+#]/g, "");
 
 /** The logo on its white square; "fullsize" logos bring their own background. */
@@ -28,7 +27,7 @@ function Logo({ node, className }: { node: Node; className: string }) {
     return <img src={node.icon} alt="" loading="lazy" className={`${className} object-cover shrink-0`} />;
   }
   return (
-    <span className={`${className} bg-white flex items-center justify-center shrink-0`}>
+    <span className={`${className} bg-[#fff] flex items-center justify-center shrink-0`}>
       <img src={node.icon} alt="" loading="lazy" className={`size-full object-contain ${ENHANCE[node.custom ?? ""] ?? "p-1"}`} />
     </span>
   );
@@ -40,7 +39,7 @@ function NamedButton({ node, onPick }: { node: Node; onPick: (n: Node) => void }
     <button
       type="button"
       onClick={() => onPick(node)}
-      className="press cursor-pointer inline-flex items-center gap-2 h-9 pe-3 bg-background hover:bg-foreground hover:text-background transition-colors text-sm font-semibold"
+      className="press cursor-pointer inline-flex items-center gap-2 h-9 pe-3 bg-bg hover:bg-text hover:text-bg transition-colors text-sm font-semibold"
     >
       <Logo node={node} className="size-9" />
       {node.name}
@@ -68,7 +67,7 @@ function Summary({ onPick }: { onPick: (n: Node) => void }) {
 
   return (
     <>
-    <ul className="list-none p-0 m-0 divide-y divide-border">
+    <ul className="list-none p-0 m-0 divide-y divide-line">
       {rows.map((category) => {
         const expanded = open.has(category.id);
         const shown = expanded ? category.nodes : category.nodes.slice(0, category.featured);
@@ -77,7 +76,7 @@ function Summary({ onPick }: { onPick: (n: Node) => void }) {
           <li key={category.id} className="grid gap-x-6 gap-y-2 py-4 first:pt-0 last:pb-0 sm:grid-cols-[9rem_1fr]">
             <div>
               <div className="font-bold">
-                {category.label} <span className="font-normal text-foreground/75 tabular-nums">{category.nodes.length}</span>
+                {category.label} <span className="font-normal text-muted tabular-nums">{category.nodes.length}</span>
               </div>
             </div>
             <div className="flex flex-wrap gap-1.5 items-start content-start">
@@ -89,7 +88,7 @@ function Summary({ onPick }: { onPick: (n: Node) => void }) {
                   type="button"
                   onClick={() => toggle(category.id)}
                   aria-expanded={expanded}
-                  className="press cursor-pointer h-9 min-w-9 px-2 bg-background hover:bg-foreground hover:text-background transition-colors text-sm font-semibold tabular-nums"
+                  className="press cursor-pointer h-9 min-w-9 px-2 bg-bg hover:bg-text hover:text-bg transition-colors text-sm font-semibold tabular-nums"
                 >
                   {expanded ? "less" : `+${rest}`}
                 </button>
@@ -104,7 +103,7 @@ function Summary({ onPick }: { onPick: (n: Node) => void }) {
         type="button"
         onClick={() => setAllCategories((v) => !v)}
         aria-expanded={allCategories}
-        className="press cursor-pointer mt-4 w-full min-h-10 px-3 py-2 text-left bg-background hover:bg-foreground hover:text-background transition-colors text-sm font-semibold"
+        className="press cursor-pointer mt-4 w-full min-h-10 px-3 py-2 text-left bg-bg hover:bg-text hover:text-bg transition-colors text-sm font-semibold"
       >
         {allCategories ? "Fewer categories" : `Also: ${listNames(hiddenCategories.map((c) => c.label))}`}
       </button>
@@ -115,7 +114,7 @@ function Summary({ onPick }: { onPick: (n: Node) => void }) {
 
 function Results({ query, matches, onPick }: { query: string; matches: Node[]; onPick: (n: Node) => void }) {
   if (matches.length === 0) {
-    return <p className="m-0 text-foreground/75">Nothing called "{query}" here. Try a shorter name.</p>;
+    return <p className="m-0 text-muted">Nothing called "{query}" here. Try a shorter name.</p>;
   }
   return (
     <div className="flex flex-wrap gap-1.5">
@@ -131,7 +130,7 @@ function NoteLine({ note, onPick }: { note: ResolvedNote; onPick: (n: Node) => v
   const links = note.see.map((node, i) => (
     <Fragment key={node.id}>
       {i > 0 && (i === note.see.length - 1 ? " and " : ", ")}
-      <button type="button" onClick={() => onPick(node)} className="cursor-pointer font-semibold text-link underline underline-offset-2">
+      <button type="button" onClick={() => onPick(node)} className="cursor-pointer font-semibold text-accent underline underline-offset-2">
         {node.name}
       </button>
     </Fragment>
@@ -160,20 +159,20 @@ function Focus({ node, onPick }: { node: Node; onPick: (n: Node) => void }) {
       <div className="flex items-center gap-4">
         <Logo node={node} className="size-16" />
         <div className="min-w-0">
-          <h3 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] leading-tight m-0">{node.name}</h3>
+          <h3 className="text-2xl sm:text-3xl font-light tracking-[-0.02em] leading-tight m-0">{node.name}</h3>
           <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
             {node.categories.map((id) => (
-              <span key={id} className="font-mono text-[0.9em] text-foreground/75">
-                {pathLabel(categoryById.get(id)!.label)}
+              <span key={id} className="text-muted">
+                {categoryById.get(id)!.label}
               </span>
             ))}
-            <a href={node.link} className="text-link underline underline-offset-2">{host}</a>
+            <a href={node.link} className="text-accent underline underline-offset-2">{host}</a>
           </div>
         </div>
       </div>
 
       {notes.length > 0 && (
-        <ul className="mt-5 mb-0 ps-5 list-[square] marker:text-primary space-y-1">
+        <ul className="mt-5 mb-0 ps-5 list-[square] marker:text-accent-fill space-y-1">
           {notes.map((note, i) => (
             <li key={i}>
               <NoteLine note={note} onPick={onPick} />
@@ -182,9 +181,9 @@ function Focus({ node, onPick }: { node: Node; onPick: (n: Node) => void }) {
         </ul>
       )}
 
-      <h4 className="font-mono text-base font-bold mt-6 mb-3">/goes-with/</h4>
+      <h4 className="text-body font-semibold mt-6 mb-3">Goes with</h4>
       {groups.length === 0 ? (
-        <p className="m-0 text-foreground/75">No pairs for this one yet.</p>
+        <p className="m-0 text-muted">No pairs for this one yet.</p>
       ) : (
         <div className="space-y-3">
           {groups.map(({ category, nodes: partners }) => (
@@ -266,19 +265,19 @@ export function KnowledgeExplorer() {
   return (
     <section className="space-y-4" aria-labelledby={`${searchId}-heading`}>
       <div className="space-y-1">
-        <h2 id={`${searchId}-heading`} className="text-2xl md:text-3xl font-bold tracking-[-0.025em] m-0">I already worked with…</h2>
+        <h2 id={`${searchId}-heading`} className="m-0 text-h2 font-semibold">I already worked with…</h2>
         <p className="m-0">
           … at least <strong>{nodes.length} different technologies</strong>. Not all of them by choice. I&apos;d use most of them again.
         </p>
       </div>
 
-      <div ref={cardRef} className="bg-card p-4 sm:p-6 scroll-mt-4">
+      <div ref={cardRef} className="bg-surface p-4 sm:p-6 scroll-mt-4">
         <div className="flex gap-1.5 mb-5">
           {(focus || q) && (
             <button
               type="button"
               onClick={reset}
-              className="press cursor-pointer shrink-0 inline-flex items-center gap-1.5 h-10 px-3 bg-background hover:bg-foreground hover:text-background transition-colors text-sm font-semibold [&_svg]:size-4"
+              className="press cursor-pointer shrink-0 inline-flex items-center gap-1.5 h-10 px-3 bg-bg hover:bg-text hover:text-bg transition-colors text-sm font-semibold [&_svg]:size-4"
             >
               <ArrowLeft aria-hidden="true" />
               <span className="max-sm:sr-only">Everything</span>
@@ -286,7 +285,7 @@ export function KnowledgeExplorer() {
           )}
           <label htmlFor={searchId} className="sr-only">Search technologies</label>
           <div className="relative flex-1">
-            <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-foreground/60 pointer-events-none" />
+            <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted pointer-events-none" />
             <input
               id={searchId}
               type="search"
@@ -298,7 +297,7 @@ export function KnowledgeExplorer() {
               }}
               placeholder={`Search ${nodes.length} technologies`}
               autoComplete="off"
-              className="w-full h-10 ps-9 pe-3 bg-background text-foreground placeholder:text-foreground/60 border-0 outline-none focus-visible:outline-2 focus-visible:outline-ring"
+              className="w-full h-10 ps-9 pe-3 bg-bg text-text placeholder:text-muted border-0 outline-none focus-visible:outline-2 focus-visible:outline-focus"
             />
           </div>
         </div>

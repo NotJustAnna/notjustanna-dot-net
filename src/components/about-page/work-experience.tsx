@@ -1,10 +1,7 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card.tsx";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar.tsx";
+import { Avatar, Pivot, type Hue } from "@anna/design-system";
 import avanadeIcon from "@/assets/brands/avanade.png?url";
 import tokenlabIcon from "@/assets/brands/tokenlab.png?url";
 import kaffaIcon from "@/assets/brands/kaffa.png?url";
-import { useMediaQuery } from "usehooks-ts";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx";
 import type { ReactNode } from "react";
 
 const freelanceImages = import.meta.glob("@/assets/freelance/*.jpg", { eager: true, import: 'default', query: '?url' });
@@ -25,36 +22,38 @@ function sinceDate(startYear: number, startMonth: number, startDay: number): str
 type WorkExperienceCardProps = {
   icon: string
   iconAlt: string
-  fallbackText: string
-  fallbackClassName?: string
+  hue: Hue
   name: string
   role: string
   dateRange: string
   children: ReactNode
 }
 
-function WorkExperienceCard({ icon, iconAlt, fallbackText, fallbackClassName, name, role, dateRange, children }: WorkExperienceCardProps) {
-  return <Card className="gap-2.5">
-    <CardHeader>
-      <CardTitle className="flex gap-3 items-center">
-        <Avatar>
-          <AvatarImage src={icon} alt={iconAlt} />
-          <AvatarFallback className={fallbackClassName}>{fallbackText}</AvatarFallback>
-        </Avatar>
-        <span className="text-lg">{name}</span>
-      </CardTitle>
-      <CardDescription>{role} · {dateRange}</CardDescription>
-    </CardHeader>
-    <CardContent className="space-y-2">
+/** A tinted panel in the company's hue, seam on the left. */
+function Panel({ hue, children }: { hue: Hue; children: ReactNode }) {
+  return <div data-hue={hue} className="tile-tint seam-left flex flex-col gap-4 p-6 sm:p-8">{children}</div>;
+}
+
+function WorkExperienceCard({ icon, iconAlt, hue, name, role, dateRange, children }: WorkExperienceCardProps) {
+  return <Panel hue={hue}>
+    <div className="flex items-center gap-4">
+      {/* Logos sit on char so transparent ones (Kaffa) never vanish into their own hue. */}
+      <Avatar name={name} src={icon} hue={hue} size={48} aria-label={iconAlt} style={{ background: "var(--ds-char)" }} />
+      <div>
+        <h3 className="m-0 text-title font-semibold">{name}</h3>
+        <p className="m-0 text-small text-muted">{role} · {dateRange}</p>
+      </div>
+    </div>
+    <div className="max-w-3xl space-y-2 leading-relaxed">
       {children}
-    </CardContent>
-  </Card>;
+    </div>
+  </Panel>;
 }
 
 function KaffaTab() {
   return <WorkExperienceCard
     icon={kaffaIcon} iconAlt="Kaffa icon"
-    fallbackText="K" fallbackClassName="bg-emerald-700 text-white font-bold"
+    hue="amber"
     name="Kaffa" role="Senior Engineer, Strategic Projects"
     dateRange={`May 2025 - present (${sinceDate(2025, 5, 12)})`}
   >
@@ -74,7 +73,7 @@ function KaffaTab() {
 function AvanadeTab() {
   return <WorkExperienceCard
     icon={avanadeIcon} iconAlt="Avanade icon"
-    fallbackText="AV"
+    hue="ember"
     name="Avanade" role="Full-stack Developer"
     dateRange="May 2024 - Mar 2025 (11 months)"
   >
@@ -87,14 +86,12 @@ function AvanadeTab() {
 }
 
 function FreelanceTab() {
-  return <Card className="gap-2.5">
-    <CardHeader>
-      <CardTitle className="text-lg">
-        Freelance Full-stack Developer
-      </CardTitle>
-      <CardDescription>Freelance · Jul 2023 - Mar 2024 (8 months)</CardDescription>
-    </CardHeader>
-    <CardContent className="space-y-3">
+  return <Panel hue="verdigris">
+    <div>
+      <h3 className="m-0 text-title font-semibold">Freelance full-stack developer</h3>
+      <p className="m-0 text-small text-muted">Freelance · Jul 2023 - Mar 2024 (8 months)</p>
+    </div>
+    <div className="space-y-3">
       <div className="space-y-2">
         <p>Developed landing pages and showcase websites for small businesses, with focus on affordable hosting
           and easy upkeep.</p>
@@ -102,21 +99,21 @@ function FreelanceTab() {
       </div>
       <div>
         <span
-          className="text-sm text-center text-muted-foreground mb-1 block">Showcase of completed projects</span>
-        <div className="sm:grid sm:grid-cols-2 sm:gap-3 max-sm:space-y-3 max-sm:mx-auto max-sm:max-w-sm">
+          className="mb-2 block text-small text-muted">Showcase of completed projects</span>
+        <div className="max-sm:mx-auto max-sm:max-w-sm max-sm:space-y-gap sm:grid sm:grid-cols-2 sm:gap-gap">
           {Object.entries(freelanceImages).map(([key, value]) => <img key={key} src={value as string}
             alt={key}
             className="w-full" />)}
         </div>
       </div>
-    </CardContent>
-  </Card>;
+    </div>
+  </Panel>;
 }
 
 function TokenlabTab() {
   return <WorkExperienceCard
     icon={tokenlabIcon} iconAlt="Tokenlab icon"
-    fallbackText="TL"
+    hue="heather"
     name="Tokenlab" role="Full-stack Developer"
     dateRange="Nov 2020 - Jul 2023 (2 years 9 months)"
   >
@@ -130,20 +127,16 @@ function TokenlabTab() {
 }
 
 export function WorkExperience() {
-  const orientation = useMediaQuery('(min-width: 640px)', { initializeWithValue: false }) ? 'vertical' : 'horizontal';
-  return <div className="space-y-4">
-    <h2 className="text-2xl md:text-3xl font-bold tracking-[-0.025em] flex items-baseline gap-3">Work experience <span className="text-base font-semibold text-muted-foreground tracking-normal">5+ years</span></h2>
-    <Tabs defaultValue="kaffa" orientation={orientation}>
-      <TabsList>
-        <TabsTrigger value="kaffa">Kaffa</TabsTrigger>
-        <TabsTrigger value="avanade">Avanade</TabsTrigger>
-        <TabsTrigger value="freelance">Freelance</TabsTrigger>
-        <TabsTrigger value="tokenlab">Tokenlab</TabsTrigger>
-      </TabsList>
-      <TabsContent value="kaffa"><KaffaTab /></TabsContent>
-      <TabsContent value="avanade"><AvanadeTab /></TabsContent>
-      <TabsContent value="freelance"><FreelanceTab /></TabsContent>
-      <TabsContent value="tokenlab"><TokenlabTab /></TabsContent>
-    </Tabs>
-  </div>;
+  return <section className="space-y-4">
+    <h2 className="m-0 flex items-baseline gap-3 text-h2 font-semibold">Work experience <span className="text-body font-semibold tracking-normal text-muted">5+ years</span></h2>
+    <Pivot
+      aria-label="Work experience"
+      items={[
+        { label: "Kaffa", content: <KaffaTab /> },
+        { label: "Avanade", content: <AvanadeTab /> },
+        { label: "Freelance", content: <FreelanceTab /> },
+        { label: "Tokenlab", content: <TokenlabTab /> },
+      ]}
+    />
+  </section>;
 }

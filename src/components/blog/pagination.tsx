@@ -1,5 +1,4 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 
 interface PaginationProps {
   currentPage: number;
@@ -35,59 +34,40 @@ export function Pagination({
   const hrefFor = (page: number) =>
     page === 1 ? base : `${base === '/' ? '' : base}/${page}`;
 
+  const cell = 'inline-grid size-10 place-items-center no-underline transition-colors [&_svg]:size-5';
+  const idle = `${cell} text-text hover:bg-surface-2`;
+
   return (
-    <nav
-      aria-label="Pagination"
-      className="flex items-center gap-1 mt-12"
-    >
-      <Button variant="ghost" size="icon" asChild={!!prevUrl} disabled={!prevUrl}>
-        {prevUrl ? (
-          <a href={prevUrl} aria-label="Previous page" className="no-underline">
-            <ChevronLeft />
-          </a>
-        ) : (
-          <ChevronLeft />
-        )}
-      </Button>
+    <nav aria-label="Pagination" className="mt-6 flex items-center gap-1">
+      {prevUrl ? (
+        <a href={prevUrl} aria-label="Previous page" className={idle}><ChevronLeft /></a>
+      ) : (
+        <span aria-hidden="true" className={`${cell} text-muted opacity-50`}><ChevronLeft /></span>
+      )}
 
       {pageWindow(currentPage, lastPage).map((page, index) =>
         page === null ? (
-          <span
-            key={`gap-${index}`}
-            aria-hidden="true"
-            className="px-1 text-muted-foreground select-none"
-          >
+          <span key={`gap-${index}`} aria-hidden="true" className="select-none px-1 text-muted">
             &hellip;
           </span>
         ) : (
-          <Button
+          <a
             key={page}
-            variant={page === currentPage ? 'default' : 'ghost'}
-            size="icon"
-           
-            asChild
+            href={hrefFor(page)}
+            aria-label={`Page ${page}`}
+            aria-current={page === currentPage ? 'page' : undefined}
+            className={page === currentPage ? `${cell} bg-accent-fill font-semibold text-on-accent` : `${idle} tabular-nums`}
           >
-            <a
-              href={hrefFor(page)}
-              className="no-underline"
-              aria-label={`Page ${page}`}
-              aria-current={page === currentPage ? 'page' : undefined}
-            >
-              {page}
-            </a>
-          </Button>
+            {page}
+          </a>
         ),
       )}
 
-      <Button variant="ghost" size="icon" asChild={!!nextUrl} disabled={!nextUrl}>
-        {nextUrl ? (
-          <a href={nextUrl} aria-label="Next page" className="no-underline">
-            <ChevronRight />
-          </a>
-        ) : (
-          <ChevronRight />
-        )}
-      </Button>
+      {nextUrl ? (
+        <a href={nextUrl} aria-label="Next page" className={idle}><ChevronRight /></a>
+      ) : (
+        <span aria-hidden="true" className={`${cell} text-muted opacity-50`}><ChevronRight /></span>
+      )}
     </nav>
   );
 }

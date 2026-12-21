@@ -1,124 +1,24 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "@fontsource-variable/open-sans/wght.css";
-@import "@fontsource-variable/open-sans/wght-italic.css";
-@import "@fontsource-variable/cascadia-code/wght.css";
-
-@custom-variant dark (&:is(.dark *));
+@import "@anna/design-system/theme.css";
 
 /*
- * Metro-ish: flat surfaces, square corners, type does the heavy lifting.
- * Warm accents come straight from the favicon:
- *   amber #e8a020 · orange #d4601a · vermilion #c0391a · crimson #9b1b1b · maroon #6b0f0f
+ * notjustanna.net on the anna design system (v1).
+ * v0 lived here as hand-rolled shadcn tokens; everything now comes from the system:
+ * Sora, the Bright palette, tint tiles with the 4px seam, sentence case, light + dark via data-mode.
  */
 
-@theme inline {
-  --font-sans: "Open Sans Variable", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "Cascadia Code Variable", "Cascadia Code", ui-monospace, monospace;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-link: var(--link);
-  /* Fixed across themes: band ink and tile colours. */
-  --color-band: var(--band);
-  --color-band-ink: #fbf1e3;
-  --color-leaf-amber: #e8a020;
-  --color-leaf-orange: #d4601a;
-  --color-leaf-vermilion: #b5361a;
-  --color-leaf-crimson: #9b1b1b;
-  --color-leaf-ink: #1d1410;
-}
-
-:root {
-  /* Light: wheat and oat, bark-brown ink. */
-  --radius: 0px;
-  --background: #f2e6d3;
-  --foreground: #2b1a10;
-  --card: #e7d5b8; /* painted cards: a step darker than the page */
-  --card-foreground: #2b1a10;
-  --popover: #f2e6d3;
-  --popover-foreground: #2b1a10;
-  --primary: #b5361a;
-  --primary-foreground: #fff8ee;
-  --secondary: #e3d1b5;
-  --secondary-foreground: #2b1a10;
-  --muted: #e6d5ba;
-  --muted-foreground: #6b5340;
-  --accent: #e3d1b5;
-  --accent-foreground: #2b1a10;
-  --destructive: #9b1b1b;
-  --border: #d6c09f;
-  --input: #ccb38f;
-  --ring: #b5361a;
-  --link: #9b1b1b;
-  --band: #7c1813; /* header & footer */
-}
-
-.dark {
-  /* Dark: near-black espresso page, espresso cards, parchment ink. */
-  --background: #090605;
-  --foreground: #f2e5d2;
-  --card: #1e1613; /* painted cards: a step lighter than the page */
-  --card-foreground: #f2e5d2;
-  --popover: #090605;
-  --popover-foreground: #f2e5d2;
-  --primary: #e8a020;
-  --primary-foreground: #090605;
-  --secondary: #2d231f;
-  --secondary-foreground: #f2e5d2;
-  --muted: #29201c;
-  --muted-foreground: #b8a089;
-  --accent: #2d231f;
-  --accent-foreground: #f2e5d2;
-  --destructive: #d4601a;
-  --border: #3d302a;
-  --input: #483932;
-  --ring: #e8a020;
-  --link: #e8a020;
-  --band: #2b1b14; /* header & footer */
-}
-
 @layer base {
-  * {
-    @apply border-border outline-ring;
-  }
-
   html {
     font-feature-settings: "kern", "liga";
-    -webkit-font-smoothing: antialiased;
   }
 
   body {
-    @apply bg-background text-foreground min-h-screen flex flex-col font-sans;
+    @apply flex min-h-screen flex-col;
   }
 
   ::selection {
-    background: var(--primary);
-    color: var(--primary-foreground);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
+    background: var(--ds-accent-fill);
+    color: var(--ds-on-accent);
   }
 }
 
@@ -129,7 +29,7 @@
   }
 }
 
-/* Metro's "press": tiles tilt back a hair under the pointer. */
+/* Metro's "press" for things that aren't tiles (tiles already have it). */
 @utility press {
   transition: transform 120ms ease-out;
   &:active {

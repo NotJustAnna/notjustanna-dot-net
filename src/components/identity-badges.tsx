@@ -1,14 +1,18 @@
-const identity = [
-  { label: "she / her", className: "bg-leaf-crimson text-band-ink" },
-  { label: "transgender", className: "bg-leaf-orange text-leaf-ink" },
-  { label: "autistic", className: "bg-leaf-amber text-leaf-ink" },
+import { Tag, type Hue } from "@anna/design-system";
+
+const identity: { label: string; hue: Hue }[] = [
+  { label: "She / her", hue: "chili" },
+  { label: "Transgender", hue: "ember" },
+  { label: "Autistic", hue: "amber" },
 ];
 
 export function IdentityBadges({ className = "" }: { className?: string }) {
   return (
-    <ul className={`flex flex-wrap gap-1.5 list-none p-0 m-0 ${className}`}>
-      {identity.map(({ label, className }) => (
-        <li key={label} className={`px-2.5 py-1 text-sm font-semibold ${className}`}>{label}</li>
+    <ul className={`m-0 flex list-none flex-wrap gap-1.5 p-0 ${className}`}>
+      {identity.map(({ label, hue }) => (
+        <li key={label}>
+          <Tag hue={hue} className="text-small!">{label}</Tag>
+        </li>
       ))}
     </ul>
   );

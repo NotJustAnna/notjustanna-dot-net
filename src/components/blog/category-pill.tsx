@@ -1,4 +1,5 @@
 import type { Category } from '@/lib/posts';
+import { CATEGORY_HUE, CATEGORY_LABEL, FEATURED_HUE } from '@/lib/hues';
 
 const hrefs = {
   dev: '/development',
@@ -6,25 +7,22 @@ const hrefs = {
   ramblings: '/ramblings',
 } as const;
 
-/** The category as a path, `/dev/`, in monospace, linking to its page. */
+const pill =
+  'relative z-10 inline-flex max-w-full min-w-0 items-center gap-1.5 no-underline text-inherit hover:underline underline-offset-2 before:size-2 before:bg-hue before:shrink-0 before:content-[""] group-hover/tile:before:bg-current';
+
+/** The category as a hue-dot label linking to its page. Sits above a tile's stretched link. */
 export function CategoryPill({ category }: { category: Category }) {
   return (
-    <a
-      href={hrefs[category]}
-      className="font-mono text-[0.9em] no-underline text-inherit hover:text-foreground transition-colors"
-    >
-      /{category}/
+    <a href={hrefs[category]} data-hue={CATEGORY_HUE[category]} className={pill}>
+      <span className="min-w-0 truncate">{CATEGORY_LABEL[category]}</span>
     </a>
   );
 }
 
 export function FeaturedPill() {
   return (
-    <a
-      href="/featured"
-      className="font-mono text-[0.9em] no-underline text-inherit hover:text-foreground transition-colors"
-    >
-      /featured/
+    <a href="/featured" data-hue={FEATURED_HUE} className={pill}>
+      Featured
     </a>
   );
 }

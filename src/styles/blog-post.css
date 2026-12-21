@@ -1,6 +1,7 @@
+/* Long-form type on v1 tokens. Links, markers and rules take the post's section hue. */
 .prose {
-  color: var(--foreground);
-  font-size: 1.125rem;
+  color: var(--ds-text);
+  font-size: 1.0625rem;
   line-height: 1.75;
   max-width: 42rem;
 }
@@ -11,36 +12,38 @@
 .prose h4,
 .prose h5,
 .prose h6 {
-  color: var(--foreground);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  color: var(--ds-text);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   margin: 1.75em 0 0.5em;
 }
 
 .prose h2 {
-  font-size: 1.875rem;
+  font-size: 1.75rem;
+  font-weight: 300;
+  letter-spacing: -0.03em;
 }
 
 .prose h3 {
-  font-size: 1.4rem;
+  font-size: 1.3125rem;
 }
 
 .prose h4 {
-  font-size: 1.15rem;
+  font-size: 1.0625rem;
 }
 
 .prose p {
   margin-bottom: 1.25em;
 }
 
-/* The card's own padding is the bottom margin. */
+/* The surface's own padding is the bottom margin. */
 .prose > :last-child {
   margin-bottom: 0;
 }
 
 .prose a {
-  color: var(--link);
+  color: var(--ds-hue-ink, var(--ds-accent));
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.15em;
@@ -51,25 +54,26 @@
 }
 
 .prose strong {
-  font-weight: 700;
+  font-weight: 650;
 }
 
 .prose code {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--ds-surface-2);
+  color: var(--ds-text);
   padding: 0.1em 0.35em;
-  font-size: 0.875em;
+  font-size: 0.85em;
 }
 
 .prose pre {
-  background: var(--background);
-  padding: 0.9em 1.1em;
+  background: var(--ds-bg);
+  box-shadow: inset var(--ds-seam) 0 0 var(--ds-hue, var(--ds-accent-fill));
+  padding: 0.9em 1.1em 0.9em calc(1.1em + var(--ds-seam));
   overflow-x: auto;
   margin-bottom: 1.25em;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
-/* Shiki emits both autumn themes as variables (see src/lib/shiki-autumn.mjs); pick by theme. */
+/* Shiki emits both autumn themes as variables (see src/lib/shiki-autumn.mjs); pick by mode. */
 .prose .astro-code,
 .prose .astro-code span {
   color: var(--shiki-light);
@@ -77,11 +81,16 @@
   font-weight: var(--shiki-light-font-weight);
 }
 
-.dark .prose .astro-code,
-.dark .prose .astro-code span {
+[data-mode="dark"] .prose .astro-code,
+[data-mode="dark"] .prose .astro-code span {
   color: var(--shiki-dark);
   font-style: var(--shiki-dark-font-style);
   font-weight: var(--shiki-dark-font-weight);
+}
+
+/* Shiki paints its own background; the surface decides instead. */
+.prose pre.astro-code {
+  background-color: var(--ds-bg) !important;
 }
 
 .prose pre > code {
@@ -91,10 +100,15 @@
 }
 
 .prose blockquote {
-  border-left: 4px solid var(--primary);
-  padding-left: 1.25em;
+  box-shadow: inset var(--ds-seam) 0 0 var(--ds-hue, var(--ds-accent-fill));
+  background: var(--ds-hue-tint, var(--ds-surface-2));
+  padding: 0.75em 1.25em 0.75em calc(1.25em + var(--ds-seam));
   margin: 1.5em 0;
-  color: var(--muted-foreground);
+  color: var(--ds-text);
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
 }
 
 .prose ul {
@@ -103,8 +117,9 @@
   margin-bottom: 1.25em;
 }
 
-.prose ul li::marker {
-  color: var(--primary);
+.prose ul li::marker,
+.prose ol li::marker {
+  color: var(--ds-hue, var(--ds-accent-fill));
 }
 
 .prose ol {
@@ -122,12 +137,12 @@
   margin-bottom: 1.25em;
 }
 
-/* Section breaks: a short, solid accent bar instead of a hairline. */
+/* Section breaks: a short, solid hue bar instead of a hairline. */
 .prose hr {
   border: 0;
   width: 3rem;
-  height: 4px;
-  background: var(--primary);
+  height: var(--ds-seam);
+  background: var(--ds-hue, var(--ds-accent-fill));
   margin: 2.5em 0;
 }
 
@@ -140,12 +155,12 @@
 
 .prose th,
 .prose td {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--ds-line);
   padding: 0.5em 0.75em 0.5em 0;
   text-align: left;
 }
 
 .prose th {
-  font-weight: 700;
-  border-bottom: 2px solid var(--foreground);
+  font-weight: 600;
+  border-bottom: 2px solid var(--ds-text);
 }

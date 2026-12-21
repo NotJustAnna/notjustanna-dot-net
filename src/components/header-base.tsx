@@ -1,29 +1,34 @@
 import { useState, useEffect, useRef } from "react";
-import { Moon, Sun } from "lucide-react";
+import { Icon, type Hue } from "@anna/design-system";
 import personalAvatar from "@/assets/profile/personal/avatar-mini.jpg?url";
+import { ABOUT_HUE, CATEGORY_HUE, DEFAULT_HUE } from "@/lib/hues";
 
-const pivots = [
-  { href: "/", label: "posts" },
-  { href: "/development", label: "development" },
-  { href: "/tech", label: "tech" },
-  { href: "/ramblings", label: "ramblings" },
-  { href: "/about", label: "about" },
+const pivots: { href: string; label: string; hue: Hue }[] = [
+  { href: "/", label: "Posts", hue: DEFAULT_HUE },
+  { href: "/development", label: "Development", hue: CATEGORY_HUE.dev },
+  { href: "/tech", label: "Tech", hue: CATEGORY_HUE.tech },
+  { href: "/ramblings", label: "Ramblings", hue: CATEGORY_HUE.ramblings },
+  { href: "/about", label: "About", hue: ABOUT_HUE },
 ];
 
-/** Which pivot a path belongs to. Paginated home (`/2`, `/3`…) still counts as "posts". */
+/** Which pivot a path belongs to. Paginated home (`/2`, `/3`…) and /featured still count as "posts". */
 function isActive(href: string, pathname: string) {
   const path = pathname.replace(/\/+$/, "") || "/";
-  if (href === "/") return path === "/" || /^\/\d+$/.test(path);
+  if (href === "/") return path === "/" || /^\/\d+$/.test(path) || path.startsWith("/featured");
   return path === href || path.startsWith(`${href}/`);
 }
 
+/**
+ * v0 had a maroon band; v1 drops it, like the design system's own docs: the header sits
+ * on the page, in the page's mode. The active pivot gets its section's seam.
+ */
 export function HeaderBase({ pathname, section }: { pathname: string; section?: string }) {
   const [isDark, setIsDark] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const current = section ?? pathname;
 
   useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
+    setIsDark(document.documentElement.dataset.mode === "dark");
     // Like a Metro pivot: if the active section is off-screen, bring it to the front.
     // Measure after the webfont lands, or the fallback font's widths throw it off.
     document.fonts.ready.then(() => {
@@ -40,37 +45,38 @@ export function HeaderBase({ pathname, section }: { pathname: string; section?: 
 
   function toggleTheme() {
     const next = !isDark;
-    document.documentElement.classList.toggle("dark", next);
+    document.documentElement.dataset.mode = next ? "dark" : "light";
     localStorage.setItem("theme", next ? "dark" : "light");
     setIsDark(next);
   }
 
   return (
-    <header className="bg-band text-band-ink [&_:focus-visible]:outline-leaf-amber">
-      {/* One row when it fits (lg+): name, pivot, toggle. Below that the pivot wraps to its own scrolling row. */}
-      <div className="max-[57.75rem]:px-4 max-w-4xl min-[57.75rem]:mx-auto py-4 md:py-5 flex flex-wrap items-center gap-x-6 gap-y-2">
-        <a href="/" className="flex items-center gap-3 no-underline text-band-ink shrink-0">
+    <header className="text-text">
+      <div className="mx-auto flex max-w-[68rem] flex-wrap items-center gap-x-8 px-4 sm:px-page">
+        <a href="/" className="flex shrink-0 items-center gap-3 py-4 text-text no-underline">
           <img src={personalAvatar} alt="" className="size-9 object-cover" />
-          <span className="text-lg font-semibold">Anna Silva</span>
+          <span className="text-title font-semibold">Anna Silva</span>
         </a>
         <nav
           ref={navRef}
           aria-label="Sections"
-          className="relative order-last w-[calc(100%+2rem)] -mx-4 px-4 overflow-x-auto scrollbar-none lg:order-none lg:w-auto lg:mx-0 lg:px-0 lg:ms-auto lg:overflow-visible"
+          className="order-last -mx-4 w-[calc(100%+2rem)] overflow-x-auto px-4 scrollbar-none sm:-mx-page sm:w-[calc(100%+6rem)] sm:px-page lg:order-none lg:mx-0 lg:ms-auto lg:w-auto lg:overflow-visible lg:px-0"
         >
-          <ul className="flex gap-x-4 lg:gap-x-5 list-none m-0 p-0 whitespace-nowrap">
-            {pivots.map(({ href, label }) => {
+          <ul className="m-0 flex w-max list-none gap-x-6 whitespace-nowrap p-0">
+            {pivots.map(({ href, label, hue }) => {
               const active = isActive(href, current);
               return (
-                <li key={href}>
+                <li key={href} data-hue={hue}>
                   <a
                     href={href}
                     aria-current={active ? "page" : undefined}
-                    className={`block font-mono text-lg font-bold leading-tight no-underline transition-colors ${
-                      active ? "text-leaf-amber" : "text-band-ink/60 hover:text-band-ink"
+                    className={`block pb-3 pt-1 text-[1.0625rem] no-underline transition-colors lg:py-6 ${
+                      active
+                        ? "font-semibold text-text [box-shadow:inset_0_calc(var(--ds-seam)*-1)_0_var(--ds-hue)]"
+                        : "text-muted hover:text-text"
                     }`}
                   >
-                    /{label}/
+                    {label}
                   </a>
                 </li>
               );
@@ -80,10 +86,10 @@ export function HeaderBase({ pathname, section }: { pathname: string; section?: 
         <button
           type="button"
           onClick={toggleTheme}
-          aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-          className="ms-auto lg:ms-0 -me-2 size-9 inline-flex items-center justify-center text-band-ink/75 hover:text-band-ink hover:bg-band-ink/10 transition-colors [&_svg]:size-5"
+          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          className="-me-2 ms-auto inline-grid size-10 cursor-pointer place-items-center text-muted transition-colors hover:bg-surface-2 hover:text-text lg:ms-0"
         >
-          {isDark ? <Sun /> : <Moon />}
+          <Icon name={isDark ? "sun" : "moon"} size={20} />
         </button>
       </div>
     </header>

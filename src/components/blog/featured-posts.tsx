@@ -1,94 +1,56 @@
 import { useEffect, useState } from 'react';
-import type { ImageMetadata } from 'astro';
+import { IconButton, MediaTile, Tile } from '@anna/design-system';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { CategoryPill } from './category-pill';
-import { FormattedDate } from './formatted-date';
+import { hueOf } from '@/lib/hues';
+import { CROP_CLASS, PostLink, PostMeta, type Post } from './post-list';
 
-type Post = {
-  id: string;
-  data: {
-    title: string;
-    pubDate: Date;
-    updatedDate?: Date;
-    description?: string | null;
-    category?: 'dev' | 'tech' | 'ramblings';
-    heroImage?: ImageMetadata;
-  };
-};
-
-function Meta({ post }: { post: Post }) {
-  return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-foreground/75">
-      <FormattedDate date={post.data.updatedDate ?? post.data.pubDate} />
-      {post.data.category && (
-        <span className="relative z-10">
-          <CategoryPill category={post.data.category} />
-        </span>
-      )}
-    </div>
-  );
-}
-
-/** The card being shown: hero, big title, description. */
+/** The tile being shown: hero, big light title, description. */
 function Lead({ post, shown }: { post: Post; shown: boolean }) {
   return (
-    <article
+    <MediaTile
+      as="article"
+      interactive
       aria-hidden={!shown}
       inert={!shown}
-      className={`press group relative h-full bg-card [grid-area:1/1] transition-opacity duration-300 motion-reduce:transition-none ${
-        shown ? 'opacity-100' : 'opacity-0 pointer-events-none'
-      }`}
-    >
-      {post.data.heroImage && (
-        <img
-          width={1000}
-          height={420}
-          src={post.data.heroImage.src}
-          alt=""
-          className="w-full aspect-[1000/420] object-cover"
-        />
+      hue={hueOf(post.data.category)}
+      layout="top"
+      media={post.data.heroImage && (
+        <img width={1000} height={420} src={post.data.heroImage.src} alt="" className="aspect-[1000/420]" />
       )}
-      <div className="p-4 sm:p-5">
-        <h3 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] leading-[1.1] text-balance m-0 mb-2 group-hover:text-link transition-colors">
-          <a href={`/post/${post.id}/`} className="no-underline text-inherit after:absolute after:inset-0">
-            {post.data.title}
-          </a>
-        </h3>
-        <Meta post={post} />
-        {post.data.description && (
-          <p className="text-[0.9375rem] text-foreground/75 mt-2 mb-0 line-clamp-3">{post.data.description}</p>
-        )}
-      </div>
-    </article>
+      className={`press h-full [grid-area:1/1] transition-opacity duration-300 motion-reduce:transition-none [&>div:first-child]:flex-none ${
+        CROP_CLASS[post.data.heroCrop ?? 'center']
+      } ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+    >
+      <h3 className="m-0 mb-2 text-balance text-[clamp(1.5rem,3vw,2rem)] font-light leading-[1.1] tracking-[-0.03em]">
+        <PostLink post={post} className="" />
+      </h3>
+      <PostMeta post={post} featured={false} />
+      {post.data.description && <p className="m-0 mt-2 line-clamp-3 text-[0.9375rem] opacity-85">{post.data.description}</p>}
+    </MediaTile>
   );
 }
 
-/** A card waiting in the stack: title and meta only. */
+/** A tile waiting in the stack: title and meta only. */
 function Queued({ post }: { post: Post }) {
   return (
-    <article className="press group relative h-full p-4 bg-card">
-      <h3 className="text-lg font-bold tracking-[-0.01em] leading-snug text-balance m-0 mb-1 group-hover:text-link transition-colors">
-        <a href={`/post/${post.id}/`} className="no-underline text-inherit after:absolute after:inset-0">
-          {post.data.title}
-        </a>
+    <Tile as="article" interactive hue={hueOf(post.data.category)} className="press h-full justify-center">
+      <h3 className="m-0 mb-1 line-clamp-2 text-balance text-[1.0625rem] font-semibold leading-snug tracking-[-0.01em]">
+        <PostLink post={post} className="" />
       </h3>
-      <Meta post={post} />
-    </article>
+      <PostMeta post={post} featured={false} />
+    </Tile>
   );
 }
 
-/** Cards visible in the stack; any beyond this wait unseen at the bottom. */
+/** Tiles visible in the stack; any beyond this wait unseen at the bottom. */
 const VISIBLE_STACK = 4;
 
-/** How long each card rests before autoplay moves on. */
+/** How long each tile rests before autoplay moves on. */
 const AUTOPLAY_MS = 6000;
 
-const navButton =
-  'press size-9 inline-flex items-center justify-center bg-card text-foreground hover:bg-foreground hover:text-background transition-colors [&_svg]:size-5';
-
 /**
- * A pseudo-carousel: one card shown, the rest waiting as a stack.
- * Next takes the top of the stack and sends the shown card to the bottom; previous undoes it.
+ * A pseudo-carousel: one tile shown, the rest waiting as a stack.
+ * Next takes the top of the stack and sends the shown tile to the bottom; previous undoes it.
  *
  * Autoplays until the visitor interacts with it (clicks, taps, or tabs in); after that it's theirs.
  * Hovering only pauses it, and it never autoplays with reduced motion.
@@ -122,22 +84,22 @@ export function FeaturedPosts({ posts }: { posts: Post[] }) {
       onPointerDownCapture={stop}
       onFocusCapture={stop}
     >
-      <div className="flex items-center gap-2 mb-4">
-        <h2 id="featured-heading" className="font-mono text-xl font-bold m-0 me-auto">
-          <a href="/featured" className="no-underline hover:text-link transition-colors">/featured/</a>
+      <div className="mb-4 flex items-end gap-1">
+        <h2 id="featured-heading" className="m-0 me-auto text-h1 font-light">
+          <a href="/featured" className="text-text no-underline transition-colors hover:text-accent">Featured</a>
         </h2>
         {count > 1 && (
           <>
-            <button type="button" className={navButton} onClick={() => step(-1)} aria-label="Previous featured post">
+            <IconButton label="Previous featured post" onClick={() => step(-1)} className="[&_svg]:size-5">
               <ChevronLeft />
-            </button>
-            <button type="button" className={navButton} onClick={() => step(1)} aria-label="Next featured post">
+            </IconButton>
+            <IconButton label="Next featured post" onClick={() => step(1)} className="[&_svg]:size-5">
               <ChevronRight />
-            </button>
+            </IconButton>
           </>
         )}
       </div>
-      <div className="grid md:grid-cols-[4fr_3fr] gap-2">
+      <div className="grid gap-gap md:grid-cols-[4fr_3fr]">
         {/* Every lead sits in the same cell: images load up front and the height never jumps. */}
         <div className="grid">
           {posts.map((post, i) => (
@@ -145,7 +107,7 @@ export function FeaturedPosts({ posts }: { posts: Post[] }) {
           ))}
         </div>
         {stack.length > 0 && (
-          <ul className="list-none p-0 m-0 gap-2 auto-rows-fr hidden md:grid" aria-label="Up next">
+          <ul className="m-0 hidden list-none auto-rows-fr gap-gap p-0 md:grid" aria-label="Up next">
             {stack.map((post) => (
               <li key={post.id}>
                 <Queued post={post} />

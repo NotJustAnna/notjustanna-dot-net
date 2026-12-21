@@ -6,8 +6,8 @@ interface RetractedPostProps {
 /** Stands in for a post whose text has been withdrawn. The URL stays so inbound links don't 404. */
 export function RetractedPost({ title, replacements }: RetractedPostProps) {
   return (
-    <article className="bg-card max-[57.75rem]:-mx-4 px-4 py-8 sm:px-8 md:px-12 md:py-12">
-      <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-[-0.035em] leading-[1.05] text-balance m-0 mb-8">
+    <article data-hue="contrast" className="mx-auto max-w-[60rem] bg-surface seam-left max-[57.75rem]:-mx-4 px-4 py-8 sm:px-8 md:px-12 md:py-12">
+      <h1 className="m-0 mb-8 text-balance text-[clamp(2.25rem,6vw,3.75rem)] font-light leading-[1.05] tracking-[-0.035em]">
         This post is now retracted.
       </h1>
       <div className="prose">
