@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { IconButton, MediaTile, Tile } from '@anna/design-system';
+import { IconButton, MediaTile, Tile } from '@notjustanna/design-system';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { hueOf } from '@/lib/hues';
 import { CROP_CLASS, PostLink, PostMeta, type Post } from './post-list';

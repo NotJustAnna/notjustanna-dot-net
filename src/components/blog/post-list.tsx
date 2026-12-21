@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import { MediaTile, Tile } from '@anna/design-system';
+import { MediaTile, Tile } from '@notjustanna/design-system';
 import { hueOf } from '@/lib/hues';
 import { CategoryPill, FeaturedPill } from './category-pill';
 import { FormattedDate } from './formatted-date';

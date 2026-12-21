@@ -1,4 +1,4 @@
-import { Tag, type Hue } from "@anna/design-system";
+import { Tag, type Hue } from "@notjustanna/design-system";
 
 const identity: { label: string; hue: Hue }[] = [
   { label: "She / her", hue: "chili" },

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Icon, type Hue } from "@anna/design-system";
+import { Icon, type Hue } from "@notjustanna/design-system";
 import personalAvatar from "@/assets/profile/personal/avatar-mini.jpg?url";
 import { ABOUT_HUE, CATEGORY_HUE, DEFAULT_HUE } from "@/lib/hues";
 

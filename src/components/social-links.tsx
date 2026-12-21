@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLinkedinIn } from "@fortawesome/free-brands-svg-icons/faLinkedinIn";
 import { faGithub } from "@fortawesome/free-brands-svg-icons/faGithub";
 import { faBluesky } from "@fortawesome/free-brands-svg-icons/faBluesky";
-import { Icon, type Hue } from "@anna/design-system";
+import { Icon, type Hue } from "@notjustanna/design-system";
 import { decoratorProps } from "@/components/about-page/lib/decorator";
 
 type Link = {

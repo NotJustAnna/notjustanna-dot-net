@@ -1,4 +1,4 @@
-import { Avatar, Pivot, type Hue } from "@anna/design-system";
+import { Avatar, Pivot, type Hue } from "@notjustanna/design-system";
 import avanadeIcon from "@/assets/brands/avanade.png?url";
 import tokenlabIcon from "@/assets/brands/tokenlab.png?url";
 import kaffaIcon from "@/assets/brands/kaffa.png?url";

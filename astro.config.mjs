@@ -20,9 +20,5 @@ export default defineConfig({
 	},
 	vite: {
 		plugins: [tailwindcss()],
-		// The design system is linked from ../anna-design-system; make it share the site's React.
-		resolve: { dedupe: ['react', 'react-dom'] },
-		// …and let the dev server serve its fonts from outside this folder.
-		server: { fs: { allow: ['.', '../anna-design-system'] } },
 	},
 });

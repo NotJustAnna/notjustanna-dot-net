@@ -1,4 +1,4 @@
-import type { Hue } from '@anna/design-system';
+import type { Hue } from '@notjustanna/design-system';
 import type { Category } from './posts';
 
 /** Each section owns a hue, so a post carries its section's colour everywhere it appears. */
