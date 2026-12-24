@@ -1,0 +1,12 @@
+---
+// CloudFront serves this for missing pages (custom_error_response in the iac repo, infrastructure/aws-site).
+import BaseLayout from '../layouts/base-layout.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<BaseLayout title={`Page not found — ${SITE_TITLE}`} description="There's nothing at this address." noindex>
+  <h1 class="text-h1 font-light mb-4">Page not found</h1>
+  <p>
+    There's nothing at this address. Try the <a class="underline underline-offset-2" href="/">latest posts</a>.
+  </p>
+</BaseLayout>
