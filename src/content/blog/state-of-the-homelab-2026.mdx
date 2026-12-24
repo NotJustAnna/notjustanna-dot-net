@@ -1,0 +1,181 @@
+---
+title: 'State of the Homelab 2026: I mostly deleted things.'
+description: "I started the year with a Kubernetes cluster and a self-hosted everything. I'm ending it with two machines, zero clusters, twenty-five pods, and a list of the dead. One of the replacements went in this afternoon."
+pubDate: 'Dec 24 2026'
+category: tech
+heroImage: '../../assets/blog/networking.jpg'
+---
+
+import { Image } from 'astro:assets';
+import grafanaOverview from '../../assets/blog/homelab-2026/grafana-overview.png';
+import grafanaPerHost from '../../assets/blog/homelab-2026/grafana-per-host.png';
+
+> [This is, technically,](https://notjustanna.net/post/self-hosting-everything-including-the-single-point-of-failure/) [a follow-up](https://notjustanna.net/post/my-laptop-is-a-server-now/) [of pretty much](https://notjustanna.net/post/forcing-myself-to-buy-a-router/) [everything](https://notjustanna.net/post/it-was-in-fact-oracles-problem/) [I said](https://notjustanna.net/post/oh-fuck-tailscale-vc/) [about my homelab](https://notjustanna.net/post/your-gaming-pc-is-a-server/) [this year](https://notjustanna.net/post/container-images-are-operating-systems/). It also [contradicts](https://notjustanna.net/post/half-giving-up-on-k8s/) [at least](https://notjustanna.net/post/infisical-is-great-actually/) [four](https://notjustanna.net/post/i-do-not-recommend-cloudflare-anymore/) [of those posts](https://notjustanna.net/post/nobody-won-the-jdk-wars/). We'll get to them.
+
+It's Christmas Eve, and I spent it replacing my secrets manager.
+
+Nothing was on fire. Nobody asked. Somewhere around lunchtime, Terraform deleted the VM that runs the public half of my homelab and made a new one, and every service came back up on its own, and I went "neat" and opened a text editor.
+
+So. How's the homelab?
+
+---
+
+## In Memoriam
+
+The first commit of the repo that runs all of this is from January 9. By the end of that month I had K3s, ArgoCD, Keycloak, Forgejo, CrowCI and Headscale on a single free VM. I was going to self-host *everything*.
+
+It's now December.
+
+| What I ran | What happened to it |
+|---|---|
+| Keycloak | Dropped. It was guarding Forgejo. |
+| Forgejo | Dropped. It was hosting the repo that deployed Forgejo. |
+| Headscale | Replaced by Tailscale, [a little resentfully](https://notjustanna.net/post/oh-fuck-tailscale-vc/) |
+| Ansible | Replaced by the steward container |
+| Nomad | Replaced by systemd |
+| K3s, ArgoCD, the steward container and friends | Replaced by [Podman and too many lines of bash](https://notjustanna.net/post/half-giving-up-on-k8s/) |
+| CrowCI | Removed ten days ago, thanks to a [valuable lesson about single points of failure](https://notjustanna.net/post/self-hosting-everything-including-the-single-point-of-failure/) |
+| Garage | Removed on Monday |
+| Infisical | Removed from the job today |
+
+The cluster needed twenty-nine pods to run six apps. Today I counted twenty-five, and that's across two entire machines, one of which didn't exist as a server until November.
+
+The homelab does more than it did in January. It got there almost exclusively by subtraction.
+
+---
+
+## Roll Call
+
+All my servers are named after [Siamés](https://www.youtube.com/@SIAMESmusic) songs.
+
+**[`summernights`](https://www.youtube.com/watch?v=hM7Eh0gGNKA)** is the Oracle VM: 2 ARM cores, 12GB of RAM, nine pods. It runs [Aru](https://notjustanna.net/post/i-built-a-discord-ai-assistant/), Umami, the odd mini website, and the plumbing to reach them. All of it together uses about 1.5GB of memory. Kubernetes would have spent that introducing itself.
+
+**[`aloneinthedark`](https://www.youtube.com/watch?v=IaLJbIxQ6hY)** is the laptop with the broken lid sensor: sixteen pods, 24GB of RAM, 34 days of uptime. It still thinks it's open. It has the whole media stack, a few more mini websites, and my own homelab hub: a start page with a tile for every service, and a button that wakes up my desktop from the couch.
+
+**[`mylittleone`](https://www.youtube.com/watch?v=ywNqotoQB-M)** is the router. It's the Xiaomi running OpenWrt that I [forced myself to buy](https://notjustanna.net/post/forcing-myself-to-buy-a-router/) in May, and it does the DNS, the WireGuard, the OpenVPN, and the job of being the one box that can take the whole apartment down with it. It also sits directly on top of `aloneinthedark`. Physically. It's the closest thing I have to a rack.
+
+Those two also have a domain. An entire `.net.br` domain, bought and paid for, whose only job is giving nice names to things inside my apartment. It's in shared custody: the router gets the devices, `aloneinthedark` gets the services.
+
+It has the same name as my WiFi. I bought a domain to match my SSID. My house is *that* fun.
+
+Lastly, my gaming PC is a gaming PC again. In August it [was a server](https://notjustanna.net/post/your-gaming-pc-is-a-server/). Now it runs zero containers and gets to sleep at night.
+
+---
+
+## Things I Said In Public
+
+I went back to check what else had expired. I regret this.
+
+**"The site you're reading is served from it."** That was November, about the Podman setup. As of Monday, the site you're reading is a private S3 bucket behind CloudFront. It's a pile of static files. It never needed a server, it needed somewhere to sit.
+
+**"This blog runs on an Oracle VM."** I published that [on Saturday](https://notjustanna.net/post/nobody-won-the-jdk-wars/). It was true for two days.
+
+**"I stopped looking for a better option."** That one is about [Infisical](https://notjustanna.net/post/infisical-is-great-actually/), and it's the one that stings, because that same post has a paragraph where I turn down AWS Parameter Store by name:
+
+> And pulling in AWS just for secrets would be adding a second cloud dependency for no reason.
+
+Reader, my secrets are currently in AWS Parameter Store.
+
+In my defense, past me was right. It *would* have been for no reason. But then [Cloudflare happened](https://notjustanna.net/post/i-do-not-recommend-cloudflare-anymore/). I blame them for everything that follows. I moved my DNS to Route 53. Then my site couch surfed until I finally decided to pay for it in S3.
+
+So by December, AWS wasn't a second cloud anymore. It was already on the couch with its shoes off. Parameter Store is free at my size, there's no client to install (plain `curl` can sign the requests), and that's one less company between my containers and their passwords.
+
+Infisical did nothing wrong. It's still great, actually. I just ran out of reasons for it to be a separate thing.
+
+And those are the posts that are still *up*.
+
+Last week I retracted eight of them. Three were about this homelab: one was about running Nomad on my gaming PC (please don't), and the other two were about running K3s inside a privileged container (please also don't).
+
+I said I mostly deleted things. I didn't say it was only containers.
+
+---
+
+## Git Moving
+
+There are 239 commits in that repo this year. Sixty-three are from January, and most of those are me having an argument with YAML.
+
+September has zero. October has zero.
+
+I'd love to tell you that's what stability looks like, or that I was taking a principled break from YAML.
+
+I was moving apartments. [I did say I would](https://notjustanna.net/post/i-nearly-reverse-pabxd-my-condos-intercom/). Yes, it has an intercom. It also has not one but two separate apps. I haven't bought the ATA. Yet.
+
+For two months my infrastructure was cardboard boxes, and the cluster ran the whole time without a single commit from me. It's the nicest thing I can say about Kubernetes: it's great as long as you're too busy carrying a couch to talk to it.
+
+Then I unpacked, tried to deploy one thing, and went [*Ugh.*](https://notjustanna.net/post/half-giving-up-on-k8s/)
+
+November has seventy-six.
+
+Same person, same VM. Adding a thing now costs two files and a `git push`, so I add things. A bot. A second machine. A book server. Dashboards.
+
+Oh, the *dashboards*.
+
+---
+
+## Absolutely Insufferable
+
+Look at it.
+
+<Image src={grafanaOverview} alt="Grafana overview dashboard comparing both servers over 24 hours. CPU is at 2% on each, memory at 16% on aloneinthedark and 13% on summernights, with graphs for CPU, memory, disk and network below." />
+
+*Look at it.*
+
+That's Grafana Cloud, on the free tier, with ten days of me being unbearable about it in person. Both machines push their metrics, their drive health and their system logs to it. It isn't on either server, on purpose: [I've already learnt](https://notjustanna.net/post/self-hosting-everything-including-the-single-point-of-failure/) what happens when the thing you need in an outage lives inside the outage. If a machine dies, the graphs of it dying are somewhere else.
+
+And you can read my entire Christmas Eve in the memory panel. The small orange bump at 9am is my girlfriend watching cartoons. The part where it goes up after 10am and never comes back down is me adding something to the laptop (we'll get there). The blue line falling off a small cliff around 1pm is the VM being deleted and replaced by a different VM. That's the whole event. A server was destroyed, and it's a *step*.
+
+Each machine gets its own page, too.
+
+<Image src={grafanaPerHost} alt="Grafana dashboard for aloneinthedark: 2% CPU, 16% memory, hottest sensor at 47 °C, fullest disk at 48%, drives healthy, on AC power, up for 4.9 weeks and zero log errors in the last hour. Graphs below show CPU, memory, temperatures and battery charge." />
+
+My server has a battery graph. My server has a tile that tells me whether it's *plugged in*. Find me a rack unit that does that.
+
+Two percent CPU. Zero errors. Everything green. I have it starred. I have shown it to people who did not ask.
+
+There is no panel for the backups.
+
+---
+
+## Whenever I Have The Time
+
+Okay. So. Backups.
+
+I have a backup script, and it's a *good* one. It dumps Postgres properly instead of copying the raw files. It uses SQLite's online backup, so Aru doesn't even have to stop. It writes the archive under a temporary name, tests it, and only then renames it, so a file with the final name is always a complete one. It leaves a checksum next to it.
+
+Then it needs someone to run it.
+
+The schedule is "whenever I have the time". I run it by hand, I copy the archive off by hand, I encrypt it just enough that Google can't peek, and I upload it to my Google Drive. By hand. I have a systemd timer that checks for new commits every two minutes, on both machines, and the backups are on a cron job made of guilt.
+
+The newest archive on the VM is from December 2.
+
+I know. I *know*.
+
+---
+
+## The Landlord
+
+Which leaves Oracle.
+
+I'm not leaving Oracle. I want to be clear about that, because every sentence I write about them sounds like I'm packing. The VM is free, it works, and I've had enough of moving for one year.
+
+I just don't think it's going to be my decision.
+
+In March I said that giving this hardware away was, frankly, their problem. In June [they solved it](https://notjustanna.net/post/it-was-in-fact-oracles-problem/) by quietly halving the free tier in a documentation edit. I resized, it was one number, I was smug about it. But you don't halve something once. Twelve gigabytes is a number somebody at Oracle picked, and somebody at Oracle can pick another one, and I'll find out the same way as last time: from a stranger, after the fact.
+
+So this is a prediction and not a plan. Oracle will obsolete itself out of my homelab, one quiet edit at a time, against my will. I'll be there until the last OCPU.
+
+And look at what's still in there. The site left. The secrets left. The buckets left, the CI left. None of that was about Oracle, I had a perfectly good reason every single time, and the result is a VM with a Discord bot, some analytics and a few small websites on it. Today it got deleted and rebuilt from a git repo, and the only thing it lost was its uptime.
+
+They could take it tomorrow. I'd be annoyed for an evening.
+
+---
+
+There's one more thing from today. Before the secrets, before the VM, the very first commit of Christmas Eve was a game server.
+
+It's [Vintage Story](https://notjustanna.net/post/i-left-minecraft-for-terrafirmacrafts-cousin/), it runs on the laptop, and it's only reachable from my own network. Four player slots. The monsters are passive, the hunger is at half speed, and you keep your things when you die.
+
+A year of clusters, operators, control planes and secret stores, and the best thing on the homelab is a small world where nothing is trying to kill me.
+
+It's called "Definitely Not Minecraft".
+
+> Cover photo by [Scott Rodgerson](https://unsplash.com/@scottrodgerson) on [Unsplash](https://unsplash.com)
